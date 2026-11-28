@@ -12,7 +12,21 @@ const birthdays = [
   { id: "07", name: "白賀井 創明", month: 9, day: 29, image: "images/mini/07.png" },
   { id: "08", name: "乙樹 愛籠", month: 2, day: 1, image: "images/mini/08.png" },
   { id: "11", name: "心躍 愛音", month: 4, day: 17, image: "images/mini/11.png" },
-  { id: "12", name: "沈暗 虚", month: 11, day: 11, image: "images/mini/12.png" }
+  { id: "12", name: "沈暗 虚", month: 11, day: 11, image: "images/mini/12.png" },
+  { id: "09", name: "恋空 麗乃", month: 12, day: 24, image: "images/mini/09.png" },
+  { id: "10", name: "紅達 磨咲", month: 5, day: 21, image: "images/mini/10.png" },
+  { id: "13", name: "橘 半助", month: 12, day: 3, image: "images/mini/13.png" },
+  { id: "14", name: "桑原 百和", month: 3, day: 3, image: "images/mini/14.png" },
+  { id: "17", name: "日廻 棘", month: 8, day: 30, image: "images/mini/17.png" },
+  { id: "18", name: "愛月 輝夜", month: 9, day: 15, image: "images/mini/18.png" },
+  { id: "19", name: "糸魚川 燕", month: 7, day: 26, image: "images/mini/19.png" },
+  { id: "20", name: "華恋 愛姫", month: 3, day: 2, image: "images/mini/20.png" },
+  { id: "23", name: "等育 安愛", month: 4, day: 6, image: "images/mini/23.png" },
+  { id: "24", name: "鬼氣 永冥", month: 7, day: 13, image: "images/mini/24.png" },
+  { id: "25", name: "泉妻 春霞", month: 11, day: 3, image: "images/mini/25.png" },
+  { id: "26", name: "小夫家 来海", month: 10, day: 31, image: "images/mini/26.png" },
+  { id: "27", name: "愛酔 藤麻", month: 4, day: 29, image: "images/mini/27.png" },
+  { id: "28", name: "清生 愛純", month: 5, day: 28, image: "images/mini/28.png" }
 ];
 
 // ペア・キャラクターの記念日データ
