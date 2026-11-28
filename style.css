@@ -1287,3 +1287,8 @@ footer {
   margin-bottom: 24px;
   letter-spacing: 0.05em;
 }
+
+/* CHARACTERS：ペア一覧の配置調整 */
+.character-page .pair-list {
+  display: block;
+}
