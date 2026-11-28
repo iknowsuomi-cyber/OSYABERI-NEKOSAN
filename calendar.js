@@ -26,18 +26,310 @@ const birthdays = [
   { id: "25", name: "泉妻 春霞", month: 11, day: 3, image: "images/mini/25.png" },
   { id: "26", name: "小夫家 来海", month: 10, day: 31, image: "images/mini/26.png" },
   { id: "27", name: "愛酔 藤麻", month: 4, day: 29, image: "images/mini/27.png" },
-  { id: "28", name: "清生 愛純", month: 5, day: 28, image: "images/mini/28.png" }
+  { id: "28", name: "清生 愛純", month: 5, day: 28, image: "images/mini/28.png" }  ,
+  { id: "15", name: "ロンド", month: 1, day: 7, image: "images/mini/15.png" },
+  { id: "16", name: "蓮草", month: 7, day: 7, image: "images/mini/16.png" }
 ];
 
 // ペア・キャラクターの記念日データ
 const anniversaries = [
   {
     title: "結婚記念日",
+    type: "special",
     pair: "PAIR 01",
     month: 9,
     day: 7,
     description: "逢坂 西成と柊居鶴が結婚した日",
     characters: ["01", "02"]
+  },
+    {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 01",
+    month: 1,
+    day: 29,
+    description: "二人の真ん中バースデー",
+    characters: ["01", "02"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 01",
+    month: 2,
+    day: 18,
+    description: "なりづるの最初の卓の日",
+    characters: ["01", "02"]
+  },
+  {
+  title: "恋人記念日",
+  type: "special",
+  pair: "PAIR 02",
+  month: 1,
+  day: 1,
+  description: "二人が恋人になった日",
+  characters: ["03", "04"]
+},
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 02",
+    month: 4,
+    day: 25,
+    description: "二人の真ん中バースデー",
+    characters: ["03", "04"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 02",
+    month: 5,
+    day: 27,
+    description: "純救の最初の卓の日",
+    characters: ["03", "04"]
+  },
+  {
+    title: "片鱗記念日",
+    type: "special",
+    pair: "PAIR 03",
+    month: 6,
+    day: 28,
+    description: "二人の片鱗記念日",
+    characters: ["05", "06"]
+  },
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 03",
+    month: 8,
+    day: 19,
+    description: "二人の真ん中バースデー",
+    characters: ["05", "06"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 03",
+    month: 9,
+    day: 19,
+    description: "雨海の最初の卓の日",
+    characters: ["05", "06"]
+  },
+  {
+    title: "恋人記念日",
+    type: "special",
+    pair: "PAIR 04",
+    month: 5,
+    day: 8,
+    description: "二人が恋人になった日",
+    characters: ["07", "08"]
+  },
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 04",
+    month: 6,
+    day: 1,
+    description: "二人の真ん中バースデー",
+    characters: ["07", "08"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 04",
+    month: 12,
+    day: 10,
+    description: "そうめるの最初の卓の日",
+    characters: ["07", "08"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 05",
+    month: 9,
+    day: 7,
+    description: "芋虫。の真ん中バースデー",
+    characters: ["09", "10"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 05",
+    month: 4,
+    day: 28,
+    description: "芋虫。の最初の卓の日",
+    characters: ["09", "10"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 06",
+    month: 7,
+    day: 30,
+    description: "くらここ の真ん中バースデー",
+    characters: ["11", "12"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 06",
+    month: 8,
+    day: 2,
+    description: "くらここ の最初の卓の日",
+    characters: ["11", "12"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 07",
+    month: 7,
+    day: 19,
+    description: "████が消えた夏の真ん中バースデー",
+    characters: ["13", "14"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 07",
+    month: 10,
+    day: 19,
+    description: "████が消えた夏の最初の卓の日",
+    characters: ["13", "14"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 08",
+    month: 7,
+    day: 7,
+    description: "ろれの真ん中バースデー",
+    characters: ["15", "16"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 08",
+    month: 2,
+    day: 8,
+    description: "ろれの最初の卓の日",
+    characters: ["15", "16"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 09",
+    month: 9,
+    day: 8,
+    description: "いばかぐの真ん中バースデー",
+    characters: ["17", "18"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 09",
+    month: 2,
+    day: 2,
+    description: "いばかぐの最初の卓の日",
+    characters: ["17", "18"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 10",
+    month: 5,
+    day: 14,
+    description: "胡桃炸裂症候群の真ん中バースデー",
+    characters: ["19", "20"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 10",
+    month: 5,
+    day: 8,
+    description: "胡桃炸裂症候群の最初の卓の日",
+    characters: ["19", "20"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 11",
+    month: 6,
+    day: 19,
+    description: "うらひよの真ん中バースデー",
+    characters: ["21", "22"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 11",
+    month: 6,
+    day: 12,
+    description: "うらひよの最初の卓の日",
+    characters: ["21", "22"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 12",
+    month: 5,
+    day: 25,
+    description: "やすめ～の真ん中バースデー",
+    characters: ["23", "24"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 12",
+    month: 8,
+    day: 17,
+    description: "やすめ～の最初の卓の日",
+    characters: ["23", "24"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 13",
+    month: 11,
+    day: 2,
+    description: "終点はまだの真ん中バースデー",
+    characters: ["25", "26"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 13",
+    month: 9,
+    day: 10,
+    description: "終点はまだの最初の卓の日",
+    characters: ["25", "26"]
+  }
+    ,
+  {
+    title: "真ん中バースデー",
+    type: "middle",
+    pair: "PAIR 14",
+    month: 5,
+    day: 14,
+    description: "君がごみならわたしが拾うの真ん中バースデー",
+    characters: ["27", "28"]
+  },
+  {
+    title: "最初の卓の日",
+    type: "first",
+    pair: "PAIR 14",
+    month: 10,
+    day: 8,
+    description: "君がごみならわたしが拾うの最初の卓の日",
+    characters: ["27", "28"]
   }
 ];
 
@@ -102,13 +394,22 @@ const dayAnniversaries = anniversaries.filter(anniversary =>
   anniversary.month === month + 1 && anniversary.day === day
 );
 
-// 記念日がある日はマークを表示
-if (dayAnniversaries.length > 0) {
+// 記念日がある日は種類ごとのマークを表示
+dayAnniversaries.forEach(anniversary => {
   const anniversaryMark = document.createElement("span");
-  anniversaryMark.className = "anniversary-mark";
-  anniversaryMark.textContent = "★";
+
+  anniversaryMark.className = `anniversary-mark ${anniversary.type}`;
+
+  if (anniversary.type === "middle") {
+    anniversaryMark.textContent = "♡";
+  } else if (anniversary.type === "first") {
+    anniversaryMark.textContent = "✦";
+  } else {
+    anniversaryMark.textContent = "★";
+  }
+
   dayElement.appendChild(anniversaryMark);
-}
+});
 
     // ミニキャラをプロフィールへのリンクにする
     birthdayCharacters.forEach(character => {
