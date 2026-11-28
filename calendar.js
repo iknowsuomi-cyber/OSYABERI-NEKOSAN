@@ -1,0 +1,178 @@
+
+
+// キャラクターの誕生日データ
+
+const birthdays = [
+  { id: "01", name: "逢坂 西成", month: 2, day: 16, image: "images/mini/01.png" },
+  { id: "02", name: "柊居鶴", month: 1, day: 11, image: "images/mini/02.png" },
+  { id: "03", name: "浦上 純羽", month: 3, day: 13, image: "images/mini/03.png" },
+  { id: "04", name: "高原 多救", month: 6, day: 6, image: "images/mini/04.png" },
+  { id: "05", name: "雨海 カカ", month: 6, day: 28, image: "images/mini/05.png" },
+  { id: "06", name: "雨海 夢叶", month: 10, day: 10, image: "images/mini/06.png" },
+  { id: "07", name: "白賀井 創明", month: 9, day: 29, image: "images/mini/07.png" },
+  { id: "08", name: "乙樹 愛籠", month: 2, day: 1, image: "images/mini/08.png" },
+  { id: "11", name: "心躍 愛音", month: 4, day: 17, image: "images/mini/11.png" },
+  { id: "12", name: "沈暗 虚", month: 11, day: 11, image: "images/mini/12.png" }
+];
+
+// ペア・キャラクターの記念日データ
+const anniversaries = [
+  {
+    title: "結婚記念日",
+    pair: "PAIR 01",
+    month: 9,
+    day: 7,
+    description: "逢坂 西成と柊居鶴が結婚した日",
+    characters: ["01", "02"]
+  }
+];
+
+// キャラクターIDから情報を取得する
+function getCharacterById(id) {
+  return birthdays.find(character => character.id === id);
+}
+
+const calendarMonth = document.getElementById("calendar-month");
+const calendarDays = document.getElementById("calendar-days");
+
+const prevMonthButton = document.getElementById("prev-month");
+const nextMonthButton = document.getElementById("next-month");
+
+// 現在の年月を取得
+let currentDate = new Date();
+
+function renderCalendar() {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  // 月の表示
+  calendarMonth.textContent =
+    `${year}年 ${month + 1}月`;
+
+  // 月初の曜日
+  const firstDay = new Date(year, month, 1).getDay();
+
+  // その月の日数
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  // カレンダーを空にする
+  calendarDays.innerHTML = "";
+
+  // 月初までの空白
+  for (let i = 0; i < firstDay; i++) {
+    const emptyDay = document.createElement("div");
+    emptyDay.className = "calendar-day empty";
+    calendarDays.appendChild(emptyDay);
+  }
+
+  
+
+  // 日付を表示
+  for (let day = 1; day <= lastDate; day++) {
+    const dayElement = document.createElement("div");
+    dayElement.className = "calendar-day";
+
+    // 日付の数字
+    const dateNumber = document.createElement("span");
+    dateNumber.className = "calendar-date-number";
+    dateNumber.textContent = day;
+    dayElement.appendChild(dateNumber);
+
+    // その日の誕生日キャラクターを探す
+const birthdayCharacters = birthdays.filter(character =>
+  character.month === month + 1 && character.day === day
+);
+
+// この日の記念日を探す
+const dayAnniversaries = anniversaries.filter(anniversary =>
+  anniversary.month === month + 1 && anniversary.day === day
+);
+
+// 記念日がある日はマークを表示
+if (dayAnniversaries.length > 0) {
+  const anniversaryMark = document.createElement("span");
+  anniversaryMark.className = "anniversary-mark";
+  anniversaryMark.textContent = "★";
+  dayElement.appendChild(anniversaryMark);
+}
+
+    // ミニキャラをプロフィールへのリンクにする
+    birthdayCharacters.forEach(character => {
+      const link = document.createElement("a");
+      link.href = `profile.html?id=${character.id}`;
+      link.className = "birthday-mini-link";
+      link.title = `${character.name}のプロフィールを見る`;
+      link.dataset.name = character.name;
+
+      const image = document.createElement("img");
+      image.src = character.image;
+      image.alt = character.name;
+      image.className = "birthday-mini";
+
+      link.appendChild(image);
+      dayElement.appendChild(link);
+    });
+
+    // 日付をクリックしたときの処理
+    dayElement.addEventListener("click", () => {
+      const birthdayInfo = document.getElementById("birthday-info");
+
+    // 記念日がある場合は詳細を表示
+    if (dayAnniversaries.length > 0) {
+     birthdayInfo.innerHTML = `
+     <p>${month + 1}月${day}日</p>
+     ${dayAnniversaries.map(anniversary => `
+      <div class="anniversary-info-item">
+
+        <div class="anniversary-characters">
+          ${anniversary.characters.map(id => {
+            const character = getCharacterById(id);
+
+            return character ? `
+             <a href="profile.html?id=${character.id}" class="anniversary-character-link">
+             <img src="${character.image}" alt="${character.name}">
+             </a>
+             ` : "";
+          }).join("")}
+        </div>
+
+        <p>${anniversary.pair}</p>
+        <h3>★ ${anniversary.title}</h3>
+        <p>${anniversary.description}</p>
+
+      </div>
+    `).join("")}
+    `;
+    return;
+   }
+
+      birthdayInfo.innerHTML = `
+        <p>${month + 1}月${day}日</p>
+        ${birthdayCharacters.map(character => `
+          <div class="birthday-info-item">
+            <img src="${character.image}" alt="${character.name}">
+            <span>${character.name}</span>
+          </div>
+        `).join("")}
+      `;
+    });
+
+    calendarDays.appendChild(dayElement);
+  }
+
+}
+
+// 前月へ
+prevMonthButton.addEventListener("click", () => {
+  currentDate.setMonth(currentDate.getMonth() - 1);
+  renderCalendar();
+});
+
+// 翌月へ
+nextMonthButton.addEventListener("click", () => {
+  currentDate.setMonth(currentDate.getMonth() + 1);
+  renderCalendar();
+});
+
+// 最初のカレンダーを表示
+renderCalendar();

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CALENDAR | おしゃねこ</title>
+<meta name="description" content="おしゃねこの誕生日・記念日カレンダー">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    おしゃねこ
+    <span>CHARACTER ARCHIVE</span>
+  </a>
+
+  <nav>
+    <a href="characters.html">CHARACTERS</a>
+    <a href="calendar.html">CALENDAR</a>
+    <a href="index.html#stories">STORIES</a>
+    <a href="index.html#gallery">GALLERY</a>
+  </nav>
+</header>
+
+  <main class="calendar-page">
+
+    <section class="calendar-heading">
+      <p class="section-label">OUR SPECIAL DAYS</p>
+      <h1>CALENDAR</h1>
+      <p>Every day holds a special story.</p>
+    </section>
+
+    
+<section id="calendar-content" class="calendar-container">
+
+  <div class="calendar-controls">
+    <button id="prev-month" type="button">‹</button>
+    <h2 id="calendar-month">NOVEMBER 2026</h2>
+    <button id="next-month" type="button">›</button>
+  </div>
+
+  <div class="calendar-weekdays">
+    <div>SUN</div>
+    <div>MON</div>
+    <div>TUE</div>
+    <div>WED</div>
+    <div>THU</div>
+    <div>FRI</div>
+    <div>SAT</div>
+  </div>
+
+  <div id="calendar-days" class="calendar-days">
+    <!-- 日付をJavaScriptで表示します -->
+  </div>
+
+<div id="birthday-info" class="birthday-info">
+  <p>日付を選ぶと、誕生日のキャラクターを確認できます。</p>
+</div>
+
+</section>
+
+
+  </main>
+
+<script src="calendar.js"></script>
+</body>
+</html>
