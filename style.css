@@ -1542,3 +1542,243 @@ footer {
   cursor: wait;
   transform: none;
 }
+
+
+/* =========================
+   TODAY'S FORTUNE
+========================= */
+
+.fortune-page {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+
+.fortune-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.fortune-heading .section-en {
+  color: #B99A8C;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+}
+
+.fortune-heading h1 {
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  font-weight: normal;
+  color: #625A56;
+}
+
+.fortune-heading p {
+  color: #8A7D76;
+  font-size: 13px;
+}
+
+.fortune-container {
+  text-align: center;
+  padding: 35px 20px;
+  background: #FAF8F6;
+  border: 1px solid #EAE3DF;
+  border-radius: 16px;
+}
+
+.fortune-button {
+  padding: 15px 50px;
+  border: 1px solid #C8A98F;
+  border-radius: 30px;
+  background: #C8A98F;
+  color: white;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.fortune-button:hover {
+  background: #AD8C74;
+  transform: translateY(-2px);
+}
+
+.fortune-result {
+  margin-top: 35px;
+  color: #8A7D76;
+  font-size: 13px;
+  min-height: 50px;
+}
+
+@media (max-width: 600px) {
+  .fortune-heading h1 {
+    font-size: 23px;
+  }
+
+  .fortune-button {
+    padding: 14px 35px;
+  }
+}
+
+
+/* 占い結果カード */
+.fortune-card {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 35px 25px;
+  background: #FFFFFF;
+  border: 1px solid #EAE3DF;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  animation: fortune-appear 0.6s ease both;
+}
+
+@keyframes fortune-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fortune-result-label {
+  color: #B99A8C;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.fortune-character-image {
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  margin: 10px auto;
+}
+
+.fortune-card h2 {
+  color: #625A56;
+  font-size: 23px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.fortune-profile-link {
+  display: inline-block;
+  margin: 5px 0 25px;
+  color: #B99A8C;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-bottom: 1px solid #DCC9BE;
+  padding-bottom: 3px;
+}
+
+.fortune-detail {
+  margin-top: 20px;
+  padding: 20px 15px;
+  background: #FAF8F6;
+  border-radius: 10px;
+}
+
+.fortune-detail h3 {
+  color: #8F7468;
+  font-size: 20px;
+  font-weight: normal;
+  margin: 5px 0;
+}
+
+.fortune-detail p:not(.fortune-result-label) {
+  color: #766B65;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+
+.fortune-loading {
+  margin: 35px 0;
+  color: #B99A8C;
+  letter-spacing: 0.2em;
+  animation: fortune-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes fortune-pulse {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fortune-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+
+/* =========================
+   FORTUNE SPARKLE EFFECT
+========================= */
+
+.fortune-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* キラキラの星 */
+.fortune-card::before,
+.fortune-card::after {
+  position: absolute;
+  color: #D9B76E;
+  pointer-events: none;
+  z-index: 2;
+  animation: fortune-sparkle 1.8s ease-in-out infinite;
+}
+
+.fortune-card::before {
+  content: "✦";
+  top: 25px;
+  left: 25px;
+  font-size: 28px;
+}
+
+.fortune-card::after {
+  content: "✧";
+  top: 75px;
+  right: 30px;
+  font-size: 36px;
+  animation-delay: 0.6s;
+}
+
+@keyframes fortune-sparkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(25deg);
+  }
+}
+
+/* 占い結果が現れるときの光 */
+.fortune-card {
+  animation: fortune-appear 0.8s ease both,
+             fortune-glow 2s ease-in-out 0.8s;
+}
+
+@keyframes fortune-glow {
+  0%, 100% {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(217, 183, 110, 0.25);
+  }
+}
