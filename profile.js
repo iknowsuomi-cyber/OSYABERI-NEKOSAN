@@ -23,7 +23,33 @@ const characters = {
   relationship: "幼馴染の柊居鶴への恋心に23年間気づかず、長らくツンケンしていた。想いを自覚した後にプロポーズし、ダズンローズを贈る。交際を経て小さな式場で結婚式を挙げ、現在は同棲生活を送っている。",
 
   video: "https://youtube.com/playlist?list=PLC1-m38iuQWdLWEbfjR0Af84w-jfvito2&si=5T_EUToP7mJH7BY3"
-}
+},
+
+
+"02": {
+  name: "柊居鶴",
+  pair: "PAIR 01",
+  image: "images/characters/02.png",
+  mini: "images/mini/02.png",
+
+  age: "23歳",
+  birthday: "1月11日",
+  height: "169cm",
+
+  occupation: "落語家",
+  gender: "男性",
+  bloodType: "B型",
+  color: "#a52a2a",
+
+  personality: "話術に長け、頭の回転も速い。人当たりがよく、周囲からの好感度も高い、人に愛されて生きるタイプ。人をからかったり、いたずらやサプライズを仕掛けたりすることが好きで、相手の感情の変化を楽しんでいる。要領がよく、物覚えも早い。ぶりっこも得意で、相手に合わせて愛嬌を振りまくことができる。",
+
+  story: "母子家庭で育ち、現在は母・兄・妹と暮らしている。幼い頃に父親と離婚しており、その原因は父親による暴力だった。幼少期の経験から、愚かで暴力的な人間を嫌悪している。幼い頃に何気なく目にした落語をきっかけに興味を持ち、中学生の頃から本格的に聴き始めた。現在は落語家として活動しており、尊敬する師匠の公演を何度も見返すほど熱心。妹に付き合って女装をすることもある。",
+
+  relationship: "幼馴染の逢坂西成に対しては、思いどおりにならないところや極道という存在に嫌悪感を抱きつつも、からかったときに顔を赤くする姿を可愛らしく思っている。交際後は西成から向けられる重い愛情を受け入れ、彼の人生を自分という存在で支配できていることに満足している。とらやは真っ直ぐで真面目なところがお気に入りで、いたずらへの反応も楽しんでいる。ひつじま師匠は心から尊敬しており、かわいがってもらいたくて甘えることもある。",
+
+  video: "https://youtube.com/playlist?list=PLC1-m38iuQWdLWEbfjR0Af84w-jfvito2&si=5T_EUToP7mJH7BY3"
+},
+
 
 }; // ← この行を追加！
 
@@ -62,12 +88,14 @@ if (character) {
       <h2>RELATIONSHIP</h2>
       <p>${character.relationship}</p>
 
-      <h2>FIRST APPEARANCE</h2>
-      ${
-        character.video
-          ? `<a href="${character.video}" target="_blank" rel="noopener noreferrer">初登場動画を見る ↗</a>`
-          : `<p>動画リンク未登録</p>`
-      }
+      
+    <h2>VIDEOS</h2>
+     ${
+      character.video
+       ? `<a href="${character.video}" target="_blank" rel="noopener noreferrer">出演動画を見る ↗</a>`
+       : `<p>動画リンク未登録</p>`
+}
+
     </section>
   `;
 } else {
