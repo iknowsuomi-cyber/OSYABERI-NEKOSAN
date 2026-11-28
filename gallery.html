@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GALLERY | おしゃねこ</title>
+  <meta name="description" content="おしゃねこのイラストギャラリー">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 共通ヘッダー -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      おしゃねこ
+      <span>CHARACTER ARCHIVE</span>
+    </a>
+
+    <nav>
+      <a href="characters.html">CHARACTERS</a>
+      <a href="calendar.html">CALENDAR</a>
+      <a href="index.html#stories">STORIES</a>
+      <a href="gallery.html">GALLERY</a>
+    </nav>
+  </header>
+
+  <!-- GALLERYページ -->
+  <main class="gallery-page">
+
+    <section class="gallery-heading">
+      <p class="section-label">OUR ART COLLECTION</p>
+      <h1>GALLERY</h1>
+      <p>Memories and moments of our characters.</p>
+    </section>
+
+    <!-- PAIR GALLERY -->
+<section class="gallery-content">
+
+  <div class="gallery-section-heading">
+    <p class="section-label">01. PAIR COLLECTION</p>
+    <h2>PAIR GALLERY</h2>
+    <p>Choose your favorite pair.</p>
+  </div>
+
+  <div class="pair-list">
+
+    <button class="pair-card">PAIR 01 <span>なりづる</span></button>
+    <button class="pair-card">PAIR 02 <span>純救</span></button>
+    <button class="pair-card">PAIR 03 <span>雨海</span></button>
+    <button class="pair-card">PAIR 04 <span>そうめる</span></button>
+    <button class="pair-card">PAIR 05 <span>芋虫。</span></button>
+    <button class="pair-card">PAIR 06 <span>くらここ</span></button>
+    <button class="pair-card">PAIR 07 <span>████が消えた夏</span></button>
+    <button class="pair-card">PAIR 08 <span>ろれ</span></button>
+    <button class="pair-card">PAIR 09 <span>いばかぐ</span></button>
+    <button class="pair-card">PAIR 10 <span>胡桃炸裂症候群 -Drosselmeyer Syndrome-</span></button>
+    <button class="pair-card">PAIR 11 <span>うらひよ</span></button>
+    <button class="pair-card">PAIR 12 <span>やすめ～</span></button>
+    <button class="pair-card">PAIR 13 <span>終点はまだ</span></button>
+    <button class="pair-card">PAIR 14 <span>君がゴミならわたしが拾う</span></button>
+
+  </div>
+
+  <!-- 選択したペアのイラスト表示エリア -->
+  <div id="pair-gallery-display" class="pair-gallery-display">
+
+    <p class="pair-gallery-message">
+      ペアを選択してください。
+    </p>
+
+  </div>
+
+</section>
+<!-- OTHER GALLERY -->
+<section class="gallery-content">
+
+  <div class="gallery-section-heading">
+    <p class="section-label">02. OTHER COLLECTION</p>
+    <h2>OTHER GALLERY</h2>
+    <p>Character and group illustrations.</p>
+  </div>
+  <!-- CHARACTER ILLUSTRATIONS -->
+  <div class="other-gallery-block">
+    <h3>CHARACTER</h3>
+    <p>Individual illustrations</p>
+
+    <div class="gallery-grid" id="character-gallery">
+    </div>
+  </div>
+
+  <!-- GROUP ILLUSTRATIONS -->
+  <div class="other-gallery-block">
+    <h3>GROUP</h3>
+    <p>Group illustrations</p>
+
+    <div class="gallery-grid" id="group-gallery">
+    </div>
+  </div>
+</section>
+  </main>
+  <!-- ライトボックス -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-image" src="" alt="拡大表示">
+  </div>
+
+  <script>
+  function openLightbox(imageSrc) {
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+
+    lightboxImage.src = imageSrc;
+    lightbox.style.display = "flex";
+  }
+
+  function closeLightbox() {
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+
+    lightbox.style.display = "none";
+    lightboxImage.src = "";
+  }
+
+    // ペアを選択したときの処理
+  const pairCards = document.querySelectorAll(".pair-card");
+  const pairDisplay = document.getElementById("pair-gallery-display");
+ const pairImages = {
+  "なりづる": [
+    "images/gallery-pair/pair-01.png"
+  ],
+  "純救": [],
+  "雨海": [],
+  "そうめる": [],
+  "芋虫。": [],
+  "くらここ": [],
+  "████が消えた夏": [],
+  "ろれ": [],
+  "いばかぐ": [],
+  "胡桃炸裂症候群 -Drosselmeyer Syndrome-": [],
+  "うらひよ": [],
+  "やすめ～": [],
+  "終点はまだ": [],
+  "君がゴミならわたしが拾う": []
+};
+
+  // キャラクター単体イラスト
+  const characterImages = [
+  "images/gallery-character/character-01.png"
+];
+
+  // 集合イラスト
+ const groupImages = [
+  "images/gallery-group/group-01.png"
+];
+
+  pairCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const pairName = card.querySelector("span").textContent;
+
+     const images = pairImages[pairName] || [];
+
+pairDisplay.innerHTML = `
+  <p class="section-label">SELECTED PAIR</p>
+  <h2>${pairName}</h2>
+
+  <div class="gallery-grid">
+    ${images.map(image => `
+      <div class="gallery-item">
+        <img
+          src="${image}"
+          alt="${pairName}のイラスト"
+          onclick="openLightbox(this.src)"
+        >
+      </div>
+    `).join("")}
+  </div>
+
+  ${images.length === 0
+    ? '<p class="pair-gallery-message">イラストはまだありません。</p>'
+    : ''}
+`;
+    });
+  });
+
+    // キャラクター・集合イラストを表示する処理
+  function displayImages(images, galleryId, category) {
+    const gallery = document.getElementById(galleryId);
+
+    gallery.innerHTML = images.map(image => `
+      <div class="gallery-item">
+        <img
+          src="${image}"
+          alt="${category}のイラスト"
+          onclick="openLightbox(this.src)"
+        >
+      </div>
+    `).join("");
+  }
+
+  displayImages(characterImages, "character-gallery", "キャラクター");
+  displayImages(groupImages, "group-gallery", "集合");
+
+</script>
+
+</body>
+</html>
