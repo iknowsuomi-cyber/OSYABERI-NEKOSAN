@@ -92,31 +92,6 @@ function openSpoiler(message, scenarios, link) {
 
 
 
-// キャラクターカードをクリックしたとき
-const characterCards = document.querySelectorAll(".character-card");
-
-characterCards.forEach(card => {
-  card.addEventListener("click", event => {
-    event.preventDefault();
-
-    const characterId = card.href.split("id=")[1];
-
-    const pairNumber = String(
-      Math.ceil(Number(characterId) / 2)
-    ).padStart(2, "0");
-
-    const pairInfo = pairScenarios[pairNumber];
-
-    openSpoiler(
-      `PAIR ${pairNumber}「${pairInfo.name}」に関する注意です。\nこの先にはシナリオのネタバレが含まれます。`,
-      pairInfo.scenarios,
-      card.href
-    );
-  });
-});
-
-
-
 // ペア名をクリックしたとき
 const pairButtons = document.querySelectorAll(".pair-spoiler-button");
 
