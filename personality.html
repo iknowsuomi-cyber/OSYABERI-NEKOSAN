@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERSONALITY DIAGNOSIS | OSHANEKO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">OSHANEKO</a>
+
+    <nav>
+      <a href="characters.html">CHARACTERS</a>
+      <a href="calendar.html">CALENDAR</a>
+      <a href="gacha.html">GACHA</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="fortune.html">FORTUNE</a>
+      <a href="diagnosis.html">DIAGNOSIS</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="diagnosis-hero">
+      <p class="diagnosis-en">PERSONALITY TEST</p>
+      <h1>あなたと似ているキャラ診断</h1>
+      <p>
+        いくつかの質問に答えて、あなたと似ているキャラクターを見つけましょう。
+      </p>
+    </section>
+
+    <section class="personality-intro">
+      <p>28 CHARACTERS</p>
+      <h2>あなたに似ているのは、誰？</h2>
+      <p>
+        直感で選んでみてください。
+        正解も不正解もありません。
+      </p>
+
+      <button id="personality-start" type="button">
+        診断をはじめる
+      </button>
+    </section>
+
+
+    <!-- 性格診断の質問画面 -->
+    <section id="personality-quiz" class="personality-quiz" style="display: none;">
+
+      <div class="quiz-progress">
+        <p>QUESTION <span id="question-number">01</span> / 12</p>
+        <div class="quiz-progress-bar">
+          <div id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-question-box">
+        <p class="quiz-question-label">QUESTION</p>
+        <h2 id="quiz-question">質問がここに表示されます</h2>
+
+        <div id="quiz-choices" class="quiz-choices">
+          <!-- 回答ボタンをJavaScriptで表示します -->
+        </div>
+      </div>
+
+    </section>
+
+
+<!-- 性格診断の結果画面 -->
+<section id="personality-result" class="personality-result" style="display: none;">
+  <p class="diagnosis-en">YOUR RESULT</p>
+  <h2>あなたに似ているキャラクターは……</h2>
+
+  <div id="personality-result-content">
+    <!-- 診断結果をJavaScriptで表示します -->
+  </div>
+
+  <button id="personality-retry" type="button">
+    もう一度診断する
+  </button>
+</section>
+
+   </main>
+
+  <script src="personality.js"></script>
+</body>
+</html>
