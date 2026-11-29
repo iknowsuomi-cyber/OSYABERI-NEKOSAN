@@ -564,6 +564,13 @@ personalityRetry.addEventListener("click", () => {
 
 });
 
+// 診断メニューに戻る
+const personalityBack = document.getElementById("personality-back");
+
+personalityBack.addEventListener("click", () => {
+  window.location.href = "diagnosis.html";
+});
+
 // キャラクターごとの個性データ
 const personalityTraits = {
   "01": ["誠実", "責任感", "一途", "慎重"],
