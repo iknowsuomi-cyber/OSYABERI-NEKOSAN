@@ -2420,3 +2420,136 @@ footer {
     font-size: 21px;
   }
 }
+
+/* 性格診断の結果カード */
+.personality-result {
+  max-width: 850px;
+  margin: 80px auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.personality-result-card {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 40px 30px;
+  background: #fffdfb;
+  border: 1px solid #e8d8ce;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(80, 60, 50, 0.08);
+}
+
+.result-label {
+  color: #b58b78;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+}
+
+.personality-result-card h3 {
+  color: #9e7769;
+  font-size: 28px;
+  letter-spacing: 0.15em;
+}
+
+.personality-result-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 25px auto;
+}
+
+.personality-result-card h2 {
+  font-size: 25px;
+  color: #51443f;
+  margin: 15px 0 8px;
+}
+
+.result-character-id {
+  color: #a58d83;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.result-traits {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #eadfd9;
+}
+
+.result-traits > p {
+  color: #9e7769;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+
+.result-trait-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.result-trait {
+  padding: 8px 16px;
+  background: #f5ece8;
+  color: #765d53;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .personality-result-card {
+    padding: 30px 18px;
+  }
+
+  .personality-result-image {
+    max-width: 260px;
+  }
+}
+
+/* 診断結果のキャラクターコメント */
+.result-message {
+  margin-top: 30px;
+  padding: 25px;
+  background: #faf5f2;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.result-section-label {
+  color: #b58b78;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  margin-bottom: 10px;
+}
+
+.result-message h4 {
+  color: #765d53;
+  font-size: 17px;
+  margin: 8px 0 12px;
+}
+
+.result-message > p:last-child {
+  color: #655750;
+  font-size: 14px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* あなたへのメッセージ */
+.result-message-quote {
+  background: #f7eef0;
+  border: 1px solid #ead9de;
+  text-align: center;
+}
+
+.result-message-quote h4 {
+  color: #986e7a;
+}
+
+.result-message-quote > p:last-child {
+  color: #70565e;
+}

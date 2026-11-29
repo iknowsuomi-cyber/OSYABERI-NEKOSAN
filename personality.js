@@ -232,16 +232,34 @@ function finishPersonalityQuiz() {
 
       <p class="result-character-id">CHARACTER ID：${character.id}</p>
 
-      <div class="result-traits">
-        <p>このキャラクターの個性</p>
+     <div class="result-traits">
+  <p>このキャラクターの個性</p>
 
-        <div class="result-trait-list">
-          ${traits.map(trait => `
-            <span class="result-trait">${trait}</span>
-          `).join("")}
-        </div>
-      </div>
+  <div class="result-trait-list">
+    ${traits.map(trait => `
+      <span class="result-trait">${trait}</span>
+    `).join("")}
+  </div>
+</div>
 
+<div class="result-message">
+  <p class="result-section-label">CHARACTER PROFILE</p>
+  <h4>このキャラクターの魅力</h4>
+  <p>${personalityMessages[character.id].charm}</p>
+</div>
+
+<div class="result-message result-message-quote">
+  <p class="result-section-label">MESSAGE FOR YOU</p>
+  <h4>あなたへのメッセージ</h4>
+  <p>${personalityMessages[character.id].message}</p>
+</div>
+<button
+  type="button"
+  id="save-personality-image"
+  class="save-personality-image"
+>
+  診断結果を画像で保存
+</button>
     </div>
   `;
 } else {
@@ -250,6 +268,127 @@ function finishPersonalityQuiz() {
       <h3>${mbti}</h3>
       <p>今回は該当するキャラクターが見つかりませんでした。</p>
     `;
+    // 診断結果画像の保存処理
+const saveButton = document.getElementById("save-personality-image");
+
+saveButton.addEventListener("click", async () => {
+
+  saveButton.disabled = true;
+  saveButton.textContent = "画像を作成中...";
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = 900;
+  canvas.height = 1400;
+
+  // 背景
+  ctx.fillStyle = "#fffaf7";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // 外枠
+  ctx.strokeStyle = "#d9bda9";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(30, 30, 840, 1340);
+
+  // タイトル
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#a77f70";
+  ctx.font = "24px serif";
+  ctx.fillText("YOUR PERSONALITY MATCH", 450, 95);
+
+  // MBTI
+  ctx.fillStyle = "#765d53";
+  ctx.font = "bold 64px serif";
+  ctx.fillText(mbti, 450, 180);
+
+  // キャラクター画像
+  const img = new Image();
+
+  img.onload = () => {
+
+    const maxWidth = 430;
+    const maxHeight = 580;
+
+    const scale = Math.min(
+      maxWidth / img.width,
+      maxHeight / img.height
+    );
+
+    const width = img.width * scale;
+    const height = img.height * scale;
+
+    ctx.drawImage(
+      img,
+      (900 - width) / 2,
+      220 + (580 - height) / 2,
+      width,
+      height
+    );
+
+    // キャラクター名
+    ctx.fillStyle = "#51443f";
+    ctx.font = "bold 38px sans-serif";
+    ctx.fillText(character.name, 450, 865);
+
+    // ID
+    ctx.fillStyle = "#a58d83";
+    ctx.font = "20px sans-serif";
+    ctx.fillText("CHARACTER ID : " + character.id, 450, 910);
+
+    // 個性
+    ctx.fillStyle = "#9e7769";
+    ctx.font = "bold 25px sans-serif";
+    ctx.fillText("PERSONALITY", 450, 975);
+
+    ctx.fillStyle = "#765d53";
+    ctx.font = "22px sans-serif";
+    ctx.fillText(
+      traits.join(" ・ "),
+      450,
+      1020,
+      780
+    );
+
+    // メッセージ
+    ctx.fillStyle = "#9e7769";
+    ctx.font = "bold 24px sans-serif";
+    ctx.fillText("MESSAGE FOR YOU", 450, 1090);
+
+    ctx.fillStyle = "#655750";
+    ctx.font = "21px sans-serif";
+
+    const message = personalityMessages[character.id].message;
+
+    const maxChars = 32;
+    for (let i = 0; i < message.length; i += maxChars) {
+      ctx.fillText(
+        message.slice(i, i + maxChars),
+        450,
+        1140 + (i / maxChars) * 38,
+        780
+      );
+    }
+
+    // PNGとして保存
+    const link = document.createElement("a");
+    link.download = `personality-${character.id}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+
+    saveButton.disabled = false;
+    saveButton.textContent = "診断結果を画像で保存";
+  };
+
+  img.onerror = () => {
+    alert("キャラクター画像を読み込めませんでした。");
+    saveButton.disabled = false;
+    saveButton.textContent = "診断結果を画像で保存";
+  };
+
+  img.src = character.image;
+
+});
   }
 
   console.log("診断回答:", personalityAnswers);
@@ -330,7 +469,7 @@ function calculatePersonalityMBTI() {
 
 // 診断結果に合うキャラクターを探す
 
-// MBTIの近さを点数化してキャラクターを選ぶ
+// MBTIと性格タグからキャラクターを選ぶ
 function findPersonalityCharacter(mbti) {
 
   // 回答で選ばれた性格タグの出現回数を集計
@@ -342,19 +481,42 @@ function findPersonalityCharacter(mbti) {
     });
   });
 
-  // 28人それぞれの相性を計算
-  const scoredCharacters = personalityCharacters.map(character => {
+  // 診断MBTIと完全一致するキャラクターを探す
+  let candidates = personalityCharacters.filter(
+    character => character.mbti === mbti
+  );
 
-    // MBTIの一致数
-    let mbtiScore = 0;
+  // 完全一致するキャラクターがいない場合は、
+  // MBTIの一致数が最も多いキャラクターを候補にする
+  if (candidates.length === 0) {
 
-    for (let i = 0; i < 4; i++) {
-      if (character.mbti[i] === mbti[i]) {
-        mbtiScore++;
+    const scoredCharacters = personalityCharacters.map(character => {
+      let mbtiScore = 0;
+
+      for (let i = 0; i < 4; i++) {
+        if (character.mbti[i] === mbti[i]) {
+          mbtiScore++;
+        }
       }
-    }
 
-    // 性格タグの一致数
+      return {
+        ...character,
+        mbtiScore
+      };
+    });
+
+    const highestScore = Math.max(
+      ...scoredCharacters.map(character => character.mbtiScore)
+    );
+
+    candidates = scoredCharacters.filter(
+      character => character.mbtiScore === highestScore
+    );
+  }
+
+  // 候補の中で性格タグの一致数を比較
+  const scoredCandidates = candidates.map(character => {
+
     const traits = personalityTraits[character.id] || [];
 
     let traitScore = 0;
@@ -363,28 +525,24 @@ function findPersonalityCharacter(mbti) {
       traitScore += traitCounts[trait] || 0;
     });
 
-    // MBTIと性格タグを合わせた総合点
-    const totalScore = mbtiScore * 2 + traitScore;
-
     return {
       ...character,
-      mbtiScore,
-      traitScore,
-      totalScore
+      traitScore
     };
   });
 
-  // 最も総合点が高いキャラクターを探す
-  const highestScore = Math.max(
-    ...scoredCharacters.map(character => character.totalScore)
+  // 最も性格タグの点数が高いキャラクターを選ぶ
+  const highestTraitScore = Math.max(
+    ...scoredCandidates.map(character => character.traitScore)
   );
 
-  // 同点のキャラクターが複数いる場合はランダムで選ぶ
-  const candidates = scoredCharacters.filter(
-    character => character.totalScore === highestScore
+  const finalCandidates = scoredCandidates.filter(
+    character => character.traitScore === highestTraitScore
   );
 
-  return candidates[Math.floor(Math.random() * candidates.length)];
+  return finalCandidates[
+    Math.floor(Math.random() * finalCandidates.length)
+  ];
 }
 
 
@@ -435,7 +593,150 @@ const personalityTraits = {
   "27": ["戦略", "先読み", "実行力", "主導"],
   "28": ["社交性", "献身", "愛情", "つながり"]
 };
+// 28人分の診断コメント
+const personalityMessages = {
 
+  "01": {
+    charm: "誠実で責任感が強く、大切な人への愛情を行動で示す人。",
+    message: "焦らなくても大丈夫。あなたが積み重ねてきた努力は、きっと誰かに届いているよ。"
+  },
+
+  "02": {
+    charm: "言葉選びが巧みで、観察力と機転を持ち合わせた人。",
+    message: "あなたらしい言葉と遊び心を大切にして。誰かの心を動かす力が、あなたにはあるよ。"
+  },
+
+  "03": {
+    charm: "冷静な判断力と揺るがない信念を持ち、大切なものを守ろうとする人。",
+    message: "自分の信じた道を進んで。あなたの静かな強さは、きっと誰かの支えになる。"
+  },
+
+  "04": {
+    charm: "親しみやすく、相手を肯定しながら支えられる面倒見のよい人。",
+    message: "誰かを大切にするのと同じくらい、自分のことも大切にしてあげてね。"
+  },
+
+  "05": {
+    charm: "行動力と現実的な判断力を備え、仲間のために動ける人。",
+    message: "考えるだけでなく、動き出せるあなたは頼もしい存在。自分の力を信じて！"
+  },
+
+  "06": {
+    charm: "繊細な感性と優しさを持ち、心の中に大切な理想を抱いている人。",
+    message: "小さな幸せを見つけるあなたの感性を大切に。希望を持ち続けていいんだよ。"
+  },
+
+  "07": {
+    charm: "好奇心と創造性にあふれ、好きなことにまっすぐ夢中になれる人。",
+    message: "面白そう！と思った気持ちを大切に。あなたの発想が新しい世界を連れてきてくれるよ。"
+  },
+
+  "08": {
+    charm: "知的好奇心が旺盛で、物事を深く考える独自の視点を持つ人。",
+    message: "あなたの考え方は、あなたにしかないもの。無理に誰かと同じにならなくていいよ。"
+  },
+
+  "09": {
+    charm: "自分よりも相手を大切にし、深い愛情を静かに注ぐ人。",
+    message: "大切な人を守るように、自分自身のことも守ってあげてね。"
+  },
+
+  "10": {
+    charm: "明るさと面倒見のよさを持ち、身近な人を笑顔にできる人。",
+    message: "いつも誰かを支えているあなた。たまには誰かに甘えてもいいんだよ。"
+  },
+
+  "11": {
+    charm: "好奇心旺盛で社交的。楽しいことを見つけ、人との距離を縮めるのが得意な人。",
+    message: "あなたの『楽しい！』は周りにも伝染するよ。好奇心のままに、世界を楽しんで！"
+  },
+
+  "12": {
+    charm: "冷静な観察力と分析力を持ち、本音を簡単には見せない慎重な人。",
+    message: "無理に心を開かなくても大丈夫。あなたを理解してくれる人との時間を大切にしてね。"
+  },
+
+  "13": {
+    charm: "明るく活動的で、実際に経験することから多くを学ぶ人。",
+    message: "思い切って飛び込んでみよう。あなたの行動の先には、きっと素敵な出会いがあるよ。"
+  },
+
+  "14": {
+    charm: "優しさと観察力を持ち、あらゆる命や存在を尊重できる人。",
+    message: "あなたが大切にしている優しさを忘れないで。その眼差しは世界を少し温かくするよ。"
+  },
+
+  "15": {
+    charm: "想像力と話術に優れ、物事を多角的に考える好奇心旺盛な人。",
+    message: "何気ない冗談やアイデアにも、あなたらしさが詰まっているよ。自分の面白さを信じて！"
+  },
+
+  "16": {
+    charm: "自立心と決断力があり、自分の目標に向かってまっすぐ進む人。",
+    message: "自分で決めた道を進むあなたは強い人。でも、誰かを頼ることも忘れないでね。"
+  },
+
+  "17": {
+    charm: "表現力と柔軟性に優れ、周囲をよく観察しながら立ち回れる人。",
+    message: "いろいろな顔を持つあなたも、全部あなた自身。自分らしい表現を楽しんで！"
+  },
+
+  "18": {
+    charm: "繊細で愛情深く、大切な人との思い出を何よりも大事にする人。",
+    message: "誰かを想う気持ちは、形に残らなくても消えないよ。あなたの優しさを大切にしてね。"
+  },
+
+  "19": {
+    charm: "努力家で規律を重んじ、責任感を持って大切な人を守ろうとする人。",
+    message: "頑張り続けることだけが正解じゃないよ。休む時間も、あなたに必要な大切な時間。"
+  },
+
+  "20": {
+    charm: "共感力と思いやりにあふれ、誰かを救いたいという強い意志を持つ人。",
+    message: "誰かの痛みに気づけるあなたは素敵。でも、あなた自身の心の声も聞いてあげてね。"
+  },
+
+  "21": {
+    charm: "控えめで慎重ながら、好きなことには努力を惜しまない誠実な人。",
+    message: "少しずつで大丈夫。あなたが大切に育ててきたものは、きっとあなたの自信になるよ。"
+  },
+
+  "22": {
+    charm: "自然体で人懐っこく、好きなものを誰かと共有することを楽しめる人。",
+    message: "好きなものを好きと言えるあなたでいてね。その楽しそうな姿が、誰かを笑顔にするよ。"
+  },
+
+  "23": {
+    charm: "肯定的で愛情深く、相手を包み込むような温かさを持つ人。",
+    message: "あなたが誰かを受け入れるように、あなたもそのまま受け入れられていいんだよ。"
+  },
+
+  "24": {
+    charm: "警戒心が強く慎重だけれど、大切な人を守ろうとする深い愛情を持つ人。",
+    message: "不安になるのは、大切にしたいものがあるから。少しずつ安心できる場所を見つけてね。"
+  },
+
+  "25": {
+    charm: "適応力と美的感覚に優れ、自分らしい表現を追求する創作肌の人。",
+    message: "あなたの感性は、あなたにしか作れないものを生み出すよ。自分の好きを信じて。"
+  },
+
+  "26": {
+    charm: "真面目で計画性があり、自分の人生を自分で選び取ろうとする人。",
+    message: "誰かと比べなくていい。あなたの歩幅で、自分の選んだ人生を進んでいこう。"
+  },
+
+  "27": {
+    charm: "先を読む力と戦略性に優れ、状況を冷静に判断して動ける人。",
+    message: "自分の力を信じて進んで。時には計画を手放して、予想外の展開を楽しむのもいいかもね。"
+  },
+
+  "28": {
+    charm: "社交的で献身的。人とのつながりや一緒に過ごす時間を大切にする人。",
+    message: "誰かに必要とされるためだけじゃなく、あなた自身が幸せになることも忘れないでね。"
+  }
+
+};
 // 各質問の選択肢に対応する性格タグ
 const personalityAnswerTraits = [
   // Q1：初対面での行動
