@@ -40,8 +40,11 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 01</p>
-        <h2>なりづる</h2>
-
+        <h2>
+  <button class="pair-spoiler-button" data-pair="01">
+    なりづる
+  </button>
+</h2>
    
 <div class="pair-cards">
 
@@ -75,7 +78,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 02</p>
-        <h2>純救</h2>
+        <h2><button class="pair-spoiler-button" data-pair="02">純救</button></h2>
 
    
 <div class="pair-cards">
@@ -110,7 +113,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 03</p>
-        <h2>雨海</h2>
+        <h2><button class="pair-spoiler-button" data-pair="03">雨海</button></h2>
 
    
 <div class="pair-cards">
@@ -145,7 +148,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 04</p>
-        <h2>そうめる</h2>
+        <h2><button class="pair-spoiler-button" data-pair="04">そうめる</button></h2>
 
    
 <div class="pair-cards">
@@ -180,7 +183,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 05</p>
-        <h2>芋虫。</h2>
+        <h2>	<button class="pair-spoiler-button" data-pair="05">芋虫。</button></h2>
 
    
 <div class="pair-cards">
@@ -215,7 +218,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 06</p>
-        <h2>くらここ</h2>
+        <h2>	<button class="pair-spoiler-button" data-pair="06">くらここ</button></h2>
 
    
 <div class="pair-cards">
@@ -250,7 +253,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 07</p>
-        <h2>████が消えた夏</h2>
+        <h2><button class="pair-spoiler-button" data-pair="07">████が消えた夏</button></h2>
 
    
 <div class="pair-cards">
@@ -285,7 +288,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 08</p>
-        <h2>ろれ</h2>
+        <h2>	<button class="pair-spoiler-button" data-pair="08">ろれ</button></h2>
 
    
 <div class="pair-cards">
@@ -320,7 +323,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 09</p>
-        <h2>いばかぐ</h2>
+        <h2><button class="pair-spoiler-button" data-pair="09">いばかぐ</button></h2>
 
    
 <div class="pair-cards">
@@ -355,7 +358,11 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 10</p>
-        <h2>胡桃炸裂症候群 -Drosselmeyer Syndrome-</h2>
+        <h2>
+          <button class="pair-spoiler-button" data-pair="10">
+            胡桃炸裂症候群 -Drosselmeyer Syndrome-
+          </button>
+        </h2>
 
    
 <div class="pair-cards">
@@ -390,7 +397,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 11</p>
-        <h2>うらひよ</h2>
+        <h2><button class="pair-spoiler-button" data-pair="11">うらひよ</button></h2>
 
    
 <div class="pair-cards">
@@ -424,7 +431,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 12</p>
-        <h2>やすめ～</h2>
+        <h2><button class="pair-spoiler-button" data-pair="12">やすめ～</button></h2>
 
    
 <div class="pair-cards">
@@ -458,7 +465,7 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 13</p>
-        <h2>終点はまだ</h2>
+        <h2><button class="pair-spoiler-button" data-pair="13">終点はまだ</button></h2>
 
    
 <div class="pair-cards">
@@ -492,7 +499,11 @@
 
       <div class="pair-section">
         <p class="pair-number">PAIR 14</p>
-        <h2>君がゴミならわたしが拾う</h2>
+        <h2>
+          <button class="pair-spoiler-button" data-pair="14">
+            君がゴミならわたしが拾う
+          </button>
+        </h2>
 
    
 <div class="pair-cards">
@@ -531,5 +542,25 @@
     <p>Made with love.</p>
   </footer>
 
+  <!-- ネタバレ注意ポップアップ -->
+  <div id="spoiler-modal" class="spoiler-modal">
+    <div class="spoiler-modal-content">
+      <p class="spoiler-label">WARNING</p>
+      <h2>ネタバレに関する注意</h2>
+
+      <p id="spoiler-message">
+        この先にはシナリオのネタバレが含まれます。
+      </p>
+
+      <div id="spoiler-scenarios"></div>
+
+      <div class="spoiler-buttons">
+        <button id="spoiler-back" type="button">戻る</button>
+        <a id="spoiler-proceed" href="#">プロフィールを見る</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="spoiler.js"></script>
 </body>
 </html>

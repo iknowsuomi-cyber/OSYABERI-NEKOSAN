@@ -1782,3 +1782,263 @@ footer {
     box-shadow: 0 0 25px rgba(217, 183, 110, 0.25);
   }
 }
+
+
+/* ネタバレ注意ポップアップ */
+.spoiler-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(25, 22, 28, 0.72);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.spoiler-modal-content {
+  width: 100%;
+  max-width: 460px;
+  background: #fffdfc;
+  border: 1px solid #d8c5b7;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.spoiler-label {
+  color: #b58c91;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  margin-bottom: 12px;
+}
+
+.spoiler-modal-content h2 {
+  color: #51464a;
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.spoiler-modal-content > p {
+  color: #6d6265;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+#spoiler-scenarios {
+  margin-top: 16px;
+  color: #9b747c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.spoiler-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.spoiler-buttons button,
+.spoiler-buttons a {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid #c9afb0;
+  background: transparent;
+  color: #69585c;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.spoiler-buttons a {
+  background: #b58c91;
+  color: white;
+  border-color: #b58c91;
+}
+
+.spoiler-buttons button:hover,
+.spoiler-buttons a:hover {
+  opacity: 0.75;
+}
+
+
+/* ネタバレポップアップ・デザイン調整 */
+
+.spoiler-modal {
+  backdrop-filter: blur(7px);
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(181, 140, 145, 0.18),
+      rgba(25, 22, 28, 0.82)
+    );
+}
+
+.spoiler-modal-content {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d9c3a5;
+  border-radius: 4px;
+  padding: 42px 30px;
+  background:
+    linear-gradient(
+      145deg,
+      #fffdfc,
+      #fff8f7 55%,
+      #f9f1ed
+    );
+  box-shadow:
+    0 0 0 5px rgba(217, 195, 165, 0.12),
+    0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.spoiler-modal-content::before,
+.spoiler-modal-content::after {
+  content: "✦";
+  position: absolute;
+  color: #c9aa82;
+  font-size: 18px;
+}
+
+.spoiler-modal-content::before {
+  top: 14px;
+  left: 17px;
+}
+
+.spoiler-modal-content::after {
+  right: 17px;
+  bottom: 14px;
+}
+
+.spoiler-label {
+  display: inline-block;
+  padding: 6px 22px;
+  border: 1px solid #d9bfc0;
+  color: #a97880;
+  letter-spacing: 0.3em;
+  font-size: 11px;
+}
+
+.spoiler-modal-content h2 {
+  margin-top: 20px;
+  color: #59484d;
+  letter-spacing: 0.08em;
+  font-size: 22px;
+}
+
+.spoiler-modal-content > p {
+  line-height: 2;
+  white-space: pre-line;
+}
+
+#spoiler-scenarios {
+  margin-top: 22px;
+  padding: 15px;
+  border-top: 1px solid #e6d5cc;
+  border-bottom: 1px solid #e6d5cc;
+  background: rgba(255, 255, 255, 0.65);
+  color: #9b747c;
+  font-weight: 500;
+}
+
+.spoiler-buttons {
+  margin-top: 30px;
+}
+
+.spoiler-buttons button,
+.spoiler-buttons a {
+  min-width: 120px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  transition: 0.25s;
+}
+
+.spoiler-buttons a {
+  background: linear-gradient(135deg, #c39b9e, #a97880);
+  border-color: #b58c91;
+}
+
+.spoiler-buttons button:hover,
+.spoiler-buttons a:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .spoiler-modal-content {
+    padding: 36px 20px;
+  }
+
+  .spoiler-modal-content h2 {
+    font-size: 19px;
+  }
+
+  .spoiler-buttons {
+    flex-direction: column;
+  }
+
+  .spoiler-buttons button,
+  .spoiler-buttons a {
+    width: 100%;
+  }
+}
+
+
+/* ペア名ボタン */
+.pair-spoiler-button {
+  display: inline-block;
+  position: relative;
+  padding: 8px 24px;
+  border: 1px solid #d9c3a5;
+  border-radius: 2px;
+  background: linear-gradient(
+    135deg,
+    #fffdfc,
+    #fbf2f0
+  );
+  color: #8f6d73;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 左右の飾り */
+.pair-spoiler-button::before,
+.pair-spoiler-button::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c9aa82;
+  font-size: 10px;
+}
+
+.pair-spoiler-button::before {
+  left: 9px;
+}
+
+.pair-spoiler-button::after {
+  right: 9px;
+}
+
+/* マウスを乗せたとき */
+.pair-spoiler-button:hover {
+  background: linear-gradient(
+    135deg,
+    #f7e9e8,
+    #fffaf7
+  );
+  border-color: #b58c91;
+  color: #76565d;
+  box-shadow: 0 4px 14px rgba(181, 140, 145, 0.2);
+  transform: translateY(-2px);
+}
+
+/* クリック時 */
+.pair-spoiler-button:active {
+  transform: translateY(0);
+}
