@@ -262,13 +262,8 @@ function finishPersonalityQuiz() {
 </button>
     </div>
   `;
-} else {
-    personalityResultContent.innerHTML = `
-      <p>あなたの診断タイプ</p>
-      <h3>${mbti}</h3>
-      <p>今回は該当するキャラクターが見つかりませんでした。</p>
-    `;
-    // 診断結果画像の保存処理
+
+      // 診断結果画像の保存処理
 const saveButton = document.getElementById("save-personality-image");
 
 saveButton.addEventListener("click", async () => {
@@ -389,6 +384,13 @@ saveButton.addEventListener("click", async () => {
   img.src = character.image;
 
 });
+} else {
+    personalityResultContent.innerHTML = `
+      <p>あなたの診断タイプ</p>
+      <h3>${mbti}</h3>
+      <p>今回は該当するキャラクターが見つかりませんでした。</p>
+    `;
+
   }
 
   console.log("診断回答:", personalityAnswers);
