@@ -553,7 +553,7 @@ await new Promise((resolve, reject) => {
 
     // スマホでは共有メニューを優先
     // スマホは共有、PCは直接ダウンロード
-const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const isMobile = window.matchMedia("(pointer: coarse)").matches;
 
 if (
   isMobile &&
