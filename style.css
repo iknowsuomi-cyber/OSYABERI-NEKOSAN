@@ -2824,3 +2824,24 @@ footer {
 #mood-retry-button:active {
   transform: translateY(0);
 }
+
+/* MOOD画像保存ボタン */
+#save-mood-image {
+  display: inline-block;
+  min-width: 220px;
+  margin: 15px 10px;
+  padding: 15px 30px;
+  background: #fffdfb;
+  border: 1px solid #80666b;
+  border-radius: 5px;
+  color: #80666b;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#save-mood-image:hover {
+  background: #80666b;
+  color: #fff;
+}

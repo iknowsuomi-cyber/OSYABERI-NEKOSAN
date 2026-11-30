@@ -448,12 +448,18 @@ saveMoodImageButton.addEventListener("click", async () => {
 
     // キャラクター画像
     const characterImage = new Image();
-    characterImage.src = `images/mini/${character.id}.png`;
 
-    await new Promise((resolve, reject) => {
-      characterImage.onload = resolve;
-      characterImage.onerror = reject;
-    });
+// Canvasで画像を書き出せるようにする
+characterImage.crossOrigin = "anonymous";
+
+await new Promise((resolve, reject) => {
+  characterImage.onload = resolve;
+  characterImage.onerror = () => {
+    reject(new Error("キャラクター画像を読み込めませんでした"));
+  };
+
+  characterImage.src = `images/mini/${character.id}.png`;
+});
 
     ctx.drawImage(characterImage, 325, 250, 250, 250);
 
