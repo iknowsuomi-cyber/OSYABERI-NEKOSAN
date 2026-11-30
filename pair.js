@@ -613,6 +613,7 @@ savePairImageButton.addEventListener("click", async () => {
       backgroundColor: "#fffdfb",
       useCORS: true
     });
+    alert("画像サイズ：" + canvas.width + " × " + canvas.height);
 
     const blob = await new Promise((resolve, reject) => {
       canvas.toBlob(result => {
