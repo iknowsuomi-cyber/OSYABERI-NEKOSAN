@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOOD DIAGNOSIS | OSHANEKO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">おしゃねこ<span>CHARACTER ARCHIVE</span></a>
+
+    <nav>
+      <a href="characters.html">CHARACTERS</a>
+      <a href="calendar.html">CALENDAR</a>
+      <a href="gacha.html">GACHA</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="fortune.html">FORTUNE</a>
+      <a href="diagnosis.html">DIAGNOSIS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="diagnosis-hero">
+      <p class="diagnosis-en">MOOD & MESSAGE</p>
+      <h1>今のあなたにおすすめのキャラ診断</h1>
+      <p>今の気分に寄り添ってくれるキャラクターを見つけましょう。</p>
+    </section>
+
+    <section id="mood-quiz">
+      <div id="mood-intro">
+        <p>少しだけ、今のあなたの気持ちを教えてください。</p>
+        <button type="button" id="mood-start-button">
+          診断をはじめる
+        </button>
+      </div>
+
+      <div id="mood-question-area" style="display: none;">
+        <p id="mood-question-number"></p>
+        <div class="mood-progress">
+  <div id="mood-progress-bar"></div>
+</div>
+        <h2 id="mood-question"></h2>
+        <div id="mood-choices"></div>
+      </div>
+
+      <div id="mood-result" style="display: none;">
+        <div id="mood-result-content"></div>
+        <button type="button" id="mood-retry-button">
+          もう一度診断する
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="mood.js"></script>
+
+</body>
+</html>
