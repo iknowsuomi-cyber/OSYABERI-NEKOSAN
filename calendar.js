@@ -21,6 +21,8 @@ const birthdays = [
   { id: "18", name: "愛月 輝夜", month: 9, day: 15, image: "images/mini/18.png" },
   { id: "19", name: "糸魚川 燕", month: 7, day: 26, image: "images/mini/19.png" },
   { id: "20", name: "華恋 愛姫", month: 3, day: 2, image: "images/mini/20.png" },
+  { id: "21", name: "陽巡 君匡", month: 5, day: 3, image: "images/mini/21.png" },
+  { id: "22", name: "大浦 獅子", month: 8, day: 5, image: "images/mini/22.png" },
   { id: "23", name: "等育 安愛", month: 4, day: 6, image: "images/mini/23.png" },
   { id: "24", name: "鬼氣 永冥", month: 7, day: 13, image: "images/mini/24.png" },
   { id: "25", name: "泉妻 春霞", month: 11, day: 3, image: "images/mini/25.png" },
@@ -203,7 +205,7 @@ const anniversaries = [
     title: "真ん中バースデー",
     type: "middle",
     pair: "PAIR 08",
-    month: 7,
+    month: 4,
     day: 7,
     description: "ろれの真ん中バースデー",
     characters: ["15", "16"]
