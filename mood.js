@@ -67,6 +67,10 @@ const moodQuestions = [
 // 進捗バー
 const moodProgressBar = document.getElementById("mood-progress-bar");
 
+// 画像保存用
+let currentMoodCharacter = null;
+const saveMoodImageButton = document.getElementById("save-mood-image");
+
 // 診断の進行管理
 
 let moodCurrentQuestion = 0;
@@ -351,6 +355,8 @@ function finishMoodDiagnosis() {
   const character =
     candidates[Math.floor(Math.random() * candidates.length)];
 
+    currentMoodCharacter = character;
+
   // 診断結果を表示
   moodResultContent.innerHTML = `
     <p class="mood-result-label">DIAGNOSIS COMPLETE</p>
@@ -391,4 +397,184 @@ function finishMoodDiagnosis() {
 moodRetryButton.addEventListener("click", () => {
   moodResult.style.display = "none";
   moodIntro.style.display = "block";
+});
+
+// 診断結果の画像保存・共有
+saveMoodImageButton.addEventListener("click", async () => {
+  if (!currentMoodCharacter) {
+    alert("診断結果が見つかりません。");
+    return;
+  }
+
+  saveMoodImageButton.disabled = true;
+  saveMoodImageButton.textContent = "画像を作成しています...";
+
+  try {
+    const character = currentMoodCharacter;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = 900;
+    canvas.height = 1200;
+
+    // 背景
+    ctx.fillStyle = "#f8f3f1";
+    ctx.fillRect(0, 0, 900, 1200);
+
+    // カード
+    ctx.fillStyle = "#fffdfb";
+    ctx.fillRect(55, 55, 790, 1090);
+
+    ctx.strokeStyle = "#d8c1bd";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(55, 55, 790, 1090);
+
+    // タイトル
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ad8b91";
+    ctx.font = "24px serif";
+    ctx.fillText("MOOD & MESSAGE", 450, 130);
+
+    ctx.fillStyle = "#65575a";
+    ctx.font = "bold 34px sans-serif";
+    ctx.fillText("今のあなたにおすすめのキャラ診断", 450, 195);
+
+    // 装飾線
+    ctx.strokeStyle = "#d8c1bd";
+    ctx.beginPath();
+    ctx.moveTo(250, 225);
+    ctx.lineTo(650, 225);
+    ctx.stroke();
+
+    // キャラクター画像
+    const characterImage = new Image();
+    characterImage.src = `images/mini/${character.id}.png`;
+
+    await new Promise((resolve, reject) => {
+      characterImage.onload = resolve;
+      characterImage.onerror = reject;
+    });
+
+    ctx.drawImage(characterImage, 325, 250, 250, 250);
+
+    // キャラクター名
+    ctx.fillStyle = "#51464a";
+    ctx.font = "bold 42px sans-serif";
+    ctx.fillText(character.name, 450, 555);
+
+    // 紹介文
+    ctx.fillStyle = "#ad8b91";
+    ctx.font = "24px sans-serif";
+    ctx.fillText("RECOMMENDED CHARACTER", 450, 625);
+
+    ctx.fillStyle = "#65575a";
+    ctx.font = "25px sans-serif";
+
+    function drawWrappedText(text, x, y, maxWidth, lineHeight) {
+      let line = "";
+      let currentY = y;
+
+      for (const character of text) {
+        const testLine = line + character;
+
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, currentY);
+          line = character;
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+
+      if (line) {
+        ctx.fillText(line, x, currentY);
+        currentY += lineHeight;
+      }
+
+      return currentY;
+    }
+
+    let currentY = drawWrappedText(
+      character.reason,
+      450,
+      685,
+      680,
+      42
+    );
+
+    // メッセージ欄
+    currentY += 45;
+
+    ctx.fillStyle = "#f8eeee";
+    ctx.fillRect(110, currentY - 35, 680, 240);
+
+    ctx.fillStyle = "#ad8b91";
+    ctx.font = "24px serif";
+    ctx.fillText("MESSAGE FOR YOU", 450, currentY + 10);
+
+    ctx.fillStyle = "#65575a";
+    ctx.font = "26px sans-serif";
+
+    drawWrappedText(
+      character.message,
+      450,
+      currentY + 75,
+      600,
+      44
+    );
+
+    // フッター
+    ctx.fillStyle = "#ad8b91";
+    ctx.font = "20px serif";
+    ctx.fillText("OSHANEKO CHARACTER ARCHIVE", 450, 1090);
+
+    // PNG画像を作成
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob((result) => {
+        if (result) {
+          resolve(result);
+        } else {
+          reject(new Error("画像の作成に失敗しました"));
+        }
+      }, "image/png");
+    });
+
+    const file = new File(
+      [blob],
+      `mood-${character.id}.png`,
+      { type: "image/png" }
+    );
+
+    // スマホでは共有メニューを優先
+    if (
+      navigator.canShare &&
+      navigator.canShare({ files: [file] }) &&
+      navigator.share
+    ) {
+      await navigator.share({
+        files: [file],
+        title: "今のあなたにおすすめのキャラ診断",
+        text: `${character.name}からのメッセージ`
+      });
+    } else {
+      // PCなどでは画像をダウンロード
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = `mood-${character.id}.png`;
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error(error);
+      alert("画像の保存に失敗しました。もう一度お試しください。");
+    }
+  } finally {
+    saveMoodImageButton.disabled = false;
+    saveMoodImageButton.textContent = "診断結果を画像で保存";
+  }
 });
