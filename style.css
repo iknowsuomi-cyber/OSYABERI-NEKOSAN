@@ -3113,3 +3113,97 @@ footer {
   background: linear-gradient(90deg, #d8b0b2, #b9828c, #d8bd91);
   transition: width 0.5s ease;
 }
+
+
+/* ===================================
+   ペア診断・画像保存専用デザイン
+=================================== */
+
+.pair-image-content {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  width: 800px;
+  padding: 50px 55px;
+  box-sizing: border-box;
+  background: #fffdfb;
+  color: #51484a;
+  font-family: inherit;
+}
+
+.pair-image-header {
+  text-align: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #d8bd91;
+  margin-bottom: 30px;
+}
+
+.pair-image-header p:first-child {
+  color: #b9828c;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+}
+
+.pair-image-header h2 {
+  font-size: 25px;
+  letter-spacing: 0.12em;
+  margin: 15px 0 10px;
+}
+
+.pair-image-header p:last-child {
+  font-size: 13px;
+  color: #8d7c7d;
+}
+
+.pair-image-card {
+  position: relative;
+  margin: 25px 0;
+  padding: 25px 30px;
+  background: #fff;
+  border: 1px solid #eadfdb;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.pair-image-rank {
+  color: #b9828c;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  font-weight: bold;
+}
+
+.pair-image-card h3 {
+  margin: 8px 0 18px;
+  font-size: 21px;
+  letter-spacing: 0.08em;
+}
+
+.pair-image-characters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.pair-image-characters img {
+  height: 230px;
+  max-width: 42%;
+  width: auto;
+  object-fit: contain;
+}
+
+.pair-image-reason {
+  max-width: 580px;
+  margin: 20px auto 0;
+  color: #71696a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.pair-image-footer {
+  margin-top: 35px;
+  text-align: center;
+  color: #b9828c;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}

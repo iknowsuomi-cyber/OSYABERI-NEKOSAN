@@ -495,7 +495,8 @@ function showPairResult() {
               src="${image}"
               alt="${pair.characters[imageIndex]}"
             >
-          `).join("")}
+          `).join("")
+        }
         </div>
 
         <p class="pair-result-reason">
@@ -506,6 +507,50 @@ function showPairResult() {
     `;
 
   }).join("");
+
+
+  // 画像保存専用の結果を作成
+  const pairImageContent =
+    document.getElementById("pair-image-content");
+
+  pairImageContent.innerHTML = `
+    <div class="pair-image-header">
+      <p>OSHANEKO CHARACTER ARCHIVE</p>
+      <h2>YOUR RECOMMENDED PAIRS</h2>
+      <p>あなた好みの関係性 TOP 3</p>
+    </div>
+
+    ${topThree.map((pair, index) => `
+      <div class="pair-image-card">
+
+        <p class="pair-image-rank">
+          ${["01", "02", "03"][index]}
+        </p>
+
+        <h3>${pair.name}</h3>
+
+        <div class="pair-image-characters">
+          ${pair.images.map((image, imageIndex) => `
+            <img
+              src="${image}"
+              alt="${pair.characters[imageIndex]}"
+              crossorigin="anonymous"
+            >
+          `).join("")}
+        </div>
+
+        <p class="pair-image-reason">
+          ${pair.relationship}
+        </p>
+
+      </div>
+    `).join("")}
+
+    <div class="pair-image-footer">
+      OSHANEKO
+    </div>
+  `;
+
 
 }
 
@@ -527,3 +572,83 @@ document.getElementById("pair-back")
     window.location.href = "diagnosis.html";
 
   });
+
+
+// ===================================
+// ペア診断結果を画像で保存
+// ===================================
+
+const savePairImageButton =
+  document.getElementById("save-pair-image");
+
+savePairImageButton.addEventListener("click", async () => {
+
+  savePairImageButton.disabled = true;
+  savePairImageButton.textContent = "画像を作成しています...";
+
+  try {
+
+    const imageContent =
+      document.getElementById("pair-image-content");
+
+    // 画像の読み込みを待つ
+    const images = imageContent.querySelectorAll("img");
+
+    await Promise.all(
+      Array.from(images).map(img => {
+        if (img.complete) {
+          return Promise.resolve();
+        }
+
+        return new Promise(resolve => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+      })
+    );
+
+    // PNG画像を作成
+    const canvas = await html2canvas(imageContent, {
+      scale: 2,
+      backgroundColor: "#fffdfb",
+      useCORS: true
+    });
+
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob(result => {
+        if (result) {
+          resolve(result);
+        } else {
+          reject(new Error("画像の作成に失敗しました"));
+        }
+      }, "image/png");
+    });
+
+    // ダウンロード
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "oshaneko-recommended-pairs.png";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+  } catch (error) {
+
+    console.error("画像保存エラー:", error);
+    alert("画像を保存できませんでした。もう一度お試しください。");
+
+  } finally {
+
+    savePairImageButton.disabled = false;
+    savePairImageButton.textContent = "結果を画像で保存";
+
+  }
+
+});
