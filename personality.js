@@ -383,7 +383,8 @@ try {
     { type: "image/png" }
   );
 
-  // スマホは共有、PCは直接ダウンロード
+  // 画像共有に対応している場合
+ // スマホは共有、PCは直接ダウンロード
 const isMobile = window.matchMedia("(pointer: coarse)").matches;
 
 if (
@@ -413,20 +414,6 @@ if (
     URL.revokeObjectURL(url);
   }, 1000);
 }
-    await navigator.share({
-      files: [file],
-      title: "性格診断結果",
-      text: "私に似ているキャラクターはこの子でした！"
-    });
-  } else {
-    // 対応していない場合はダウンロード
-    const link = document.createElement("a");
-    link.download = `personality-${character.id}.png`;
-    link.href = URL.createObjectURL(blob);
-    link.click();
-
-    URL.revokeObjectURL(link.href);
-  }
 
 } catch (error) {
   if (error.name === "AbortError") {
