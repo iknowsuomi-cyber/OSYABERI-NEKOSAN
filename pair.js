@@ -591,12 +591,6 @@ savePairImageButton.addEventListener("click", async () => {
     const imageContent =
       document.getElementById("pair-image-content");
 
-      alert(
-  "保存エリアのサイズ：" +
-  imageContent.offsetWidth + " × " +
-  imageContent.offsetHeight
-);
-
     // 画像の読み込みを待つ
     const images = imageContent.querySelectorAll("img");
 
@@ -619,7 +613,6 @@ savePairImageButton.addEventListener("click", async () => {
       backgroundColor: "#fffdfb",
       useCORS: true
     });
-    alert("画像サイズ：" + canvas.width + " × " + canvas.height);
 
     const blob = await new Promise((resolve, reject) => {
       canvas.toBlob(result => {
