@@ -552,28 +552,36 @@ await new Promise((resolve, reject) => {
     );
 
     // スマホでは共有メニューを優先
-    if (
-  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) &&
+    // スマホは共有、PCは直接ダウンロード
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+if (
+  isMobile &&
   navigator.canShare &&
   navigator.canShare({ files: [file] }) &&
   navigator.share
 ) {
-      await navigator.share({
-        files: [file],
-        title: "今のあなたにおすすめのキャラ診断",
-        text: `${character.name}からのメッセージ`
-      });
-    } else {
-      // PCなどでは画像をダウンロード
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
+  await navigator.share({
+    files: [file],
+    title: "今のあなたにおすすめのキャラ診断",
+    text: `${character.name}からのメッセージ`
+  });
+} else {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
 
-      link.href = url;
-      link.download = `mood-${character.id}.png`;
-      link.click();
+  link.href = url;
+  link.download = `mood-${character.id}.png`;
+  link.style.display = "none";
 
-      URL.revokeObjectURL(url);
-    }
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+}
 
   } catch (error) {
     if (error.name !== "AbortError") {
