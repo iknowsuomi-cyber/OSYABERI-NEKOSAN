@@ -641,10 +641,14 @@ savePairImageButton.addEventListener("click", async () => {
 
   } catch (error) {
 
-    console.error("画像保存エラー:", error);
-    alert("画像を保存できませんでした。もう一度お試しください。");
+  console.error("画像保存エラー:", error);
 
-  } finally {
+  alert(
+    "画像を保存できませんでした。\n\nエラー内容："
+    + (error.message || error.name || "不明なエラー")
+  );
+
+} finally {
 
     savePairImageButton.disabled = false;
     savePairImageButton.textContent = "結果を画像で保存";
