@@ -2899,3 +2899,217 @@ footer {
     margin: 12px auto;
   }
 }
+
+
+
+/* ===================================
+   おすすめペア診断
+=================================== */
+
+/* ペア診断の結果カード */
+.pair-result-card {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 32px 24px;
+  background: #fff;
+  border: 1px solid #e8e0dc;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(80, 60, 60, 0.06);
+  text-align: center;
+}
+
+/* 順位 */
+.pair-result-rank {
+  color: #b9828c;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  font-weight: bold;
+}
+
+/* ペア名 */
+.pair-result-card h3 {
+  margin: 12px 0 24px;
+  color: #51484a;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+/* キャラクター画像 */
+.pair-result-images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 20px auto;
+}
+
+.pair-result-images img {
+  width: auto;
+  height: 280px;
+  max-width: 45%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 14px;
+  border: 1px solid #eee5e1;
+}
+
+/* おすすめ理由 */
+.pair-result-reason {
+  max-width: 580px;
+  margin: 24px auto 0;
+  color: #71696a;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* 1位のカードを強調 */
+.pair-result-card:first-child {
+  border: 1px solid #d8bd91;
+  background: linear-gradient(145deg, #fffdf9, #fff);
+  box-shadow: 0 10px 28px rgba(160, 130, 90, 0.12);
+}
+
+/* ペア診断ボタン */
+#pair-start,
+#pair-result button,
+#pair-retry,
+#pair-back {
+  display: inline-block;
+  min-width: 220px;
+  margin: 12px 8px;
+  padding: 14px 28px;
+  border: 1px solid #c9a6a0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #c9959d, #b77f8a);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(160, 110, 120, 0.15);
+}
+
+#pair-start:hover,
+#pair-result button:hover,
+#pair-retry:hover,
+#pair-back:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(160, 110, 120, 0.22);
+  background: linear-gradient(135deg, #d5adb2, #c9959d);
+}
+
+/* 診断メニューに戻るボタン */
+#pair-back {
+  background: #fff;
+  color: #9b737a;
+  border: 1px solid #d8bd91;
+  box-shadow: none;
+}
+
+#pair-back:hover {
+  background: #fffaf5;
+  color: #9b737a;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  .pair-result-card {
+    padding: 24px 16px;
+    margin: 22px 12px;
+  }
+
+  .pair-result-card h3 {
+    font-size: 18px;
+  }
+
+  .pair-result-images {
+    gap: 12px;
+  }
+
+  .pair-result-images img {
+    height: 220px;
+    max-width: 45%;
+  }
+}
+
+/* ===================================
+   ペア診断ボタン
+=================================== */
+
+#pair-start,
+#pair-result button,
+#pair-retry,
+#pair-back {
+  display: inline-block;
+  min-width: 220px;
+  margin: 12px 8px;
+  padding: 14px 28px;
+  border: 1px solid #c9a6a0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #c9959d, #b77f8a);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(160, 110, 120, 0.15);
+}
+
+#pair-start:hover,
+#pair-result button:hover,
+#pair-retry:hover,
+#pair-back:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(160, 110, 120, 0.22);
+  background: linear-gradient(135deg, #d5adb2, #c9959d);
+}
+
+/* 診断メニューに戻るボタン */
+#pair-back {
+  background: #fff;
+  color: #9b737a;
+  border: 1px solid #d8bd91;
+  box-shadow: none;
+}
+
+#pair-back:hover {
+  background: #fffaf5;
+  color: #9b737a;
+}
+
+
+/* ===================================
+   ペア診断の進捗バー
+=================================== */
+
+#pair-quiz .quiz-progress {
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+#pair-quiz .quiz-progress p {
+  color: #a77c83;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#pair-quiz .quiz-progress-bar {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #eee7e5;
+}
+
+#pair-quiz #pair-quiz-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #d8b0b2, #b9828c, #d8bd91);
+  transition: width 0.5s ease;
+}

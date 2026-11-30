@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAIR DIAGNOSIS | OSHANEKO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">おしゃねこ<span>CHARACTER ARCHIVE</span></a>
+
+    <nav>
+      <a href="characters.html">CHARACTERS</a>
+      <a href="calendar.html">CALENDAR</a>
+      <a href="gacha.html">GACHA</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="fortune.html">FORTUNE</a>
+      <a href="diagnosis.html">DIAGNOSIS</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="diagnosis-hero">
+      <p class="diagnosis-en">PAIR DIAGNOSIS</p>
+      <h1>あなた好みの関係性診断</h1>
+      <p>
+        あなたが惹かれる二人の関係性から、
+        おすすめのペアを見つけてみましょう。
+      </p>
+    </section>
+
+    <section class="personality-intro">
+      <p>14 PAIRS</p>
+      <h2>あなたの好きな関係性は？</h2>
+      <p>
+        直感で選んでみてください。
+        正解も不正解もありません。
+      </p>
+
+      <button id="pair-start" type="button">
+        診断をはじめる
+      </button>
+    </section>
+
+    <!-- ペア診断の質問画面 -->
+    <section id="pair-quiz" class="personality-quiz" style="display: none;">
+
+      <div class="quiz-progress">
+        <p>QUESTION <span id="pair-question-number">01</span> / 08</p>
+        <div class="quiz-progress-bar">
+          <div id="pair-quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-question-box">
+        <p class="quiz-question-label">QUESTION</p>
+        <h2 id="pair-quiz-question">質問がここに表示されます</h2>
+
+        <div id="pair-quiz-choices" class="quiz-choices">
+          <!-- 回答ボタンをJavaScriptで表示します -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ペア診断の結果画面 -->
+    <section id="pair-result" class="personality-result" style="display: none;">
+      <p class="diagnosis-en">YOUR RECOMMENDED PAIRS</p>
+      <h2>あなたにおすすめのペア TOP 3</h2>
+
+      <div id="pair-result-content">
+        <!-- 診断結果をJavaScriptで表示します -->
+      </div>
+
+      <button id="save-pair-image" type="button">
+        結果を画像で保存
+      </button>
+
+      <button id="pair-retry" type="button">
+        もう一度診断する
+      </button>
+
+      <button id="pair-back" type="button" class="personality-back">
+        診断メニューに戻る
+      </button>
+    </section>
+
+  </main>
+
+  <script src="pair.js"></script>
+</body>
+</html>
