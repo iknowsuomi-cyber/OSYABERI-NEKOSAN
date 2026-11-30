@@ -553,10 +553,11 @@ await new Promise((resolve, reject) => {
 
     // スマホでは共有メニューを優先
     if (
-      navigator.canShare &&
-      navigator.canShare({ files: [file] }) &&
-      navigator.share
-    ) {
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) &&
+  navigator.canShare &&
+  navigator.canShare({ files: [file] }) &&
+  navigator.share
+) {
       await navigator.share({
         files: [file],
         title: "今のあなたにおすすめのキャラ診断",
