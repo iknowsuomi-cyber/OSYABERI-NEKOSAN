@@ -300,7 +300,7 @@ saveButton.addEventListener("click", async () => {
   // キャラクター画像
   const img = new Image();
 
-  img.onload = () => {
+  img.onload = async () => {
 
     const maxWidth = 430;
     const maxHeight = 580;
@@ -365,14 +365,56 @@ saveButton.addEventListener("click", async () => {
       );
     }
 
-    // PNGとして保存
+    // PNG画像を作成
+try {
+  const blob = await new Promise((resolve, reject) => {
+    canvas.toBlob((result) => {
+      if (result) {
+        resolve(result);
+      } else {
+        reject(new Error("画像の作成に失敗しました"));
+      }
+    }, "image/png");
+  });
+
+  const file = new File(
+    [blob],
+    `personality-${character.id}.png`,
+    { type: "image/png" }
+  );
+
+  // 画像共有に対応している場合
+  if (
+    navigator.canShare &&
+    navigator.canShare({ files: [file] }) &&
+    navigator.share
+  ) {
+    await navigator.share({
+      files: [file],
+      title: "性格診断結果",
+      text: "私に似ているキャラクターはこの子でした！"
+    });
+  } else {
+    // 対応していない場合はダウンロード
     const link = document.createElement("a");
     link.download = `personality-${character.id}.png`;
-    link.href = canvas.toDataURL("image/png");
+    link.href = URL.createObjectURL(blob);
     link.click();
 
-    saveButton.disabled = false;
-    saveButton.textContent = "診断結果を画像で保存";
+    URL.revokeObjectURL(link.href);
+  }
+
+} catch (error) {
+  if (error.name === "AbortError") {
+    console.log("画像の共有をキャンセルしました。");
+  } else {
+    console.error("画像保存エラー:", error);
+    alert("画像を作成できませんでした。");
+  }
+} finally {
+  saveButton.disabled = false;
+  saveButton.textContent = "診断結果を画像で保存";
+}
   };
 
   img.onerror = () => {
