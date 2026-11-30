@@ -631,7 +631,12 @@ savePairImageButton.addEventListener("click", async () => {
       { type: "image/png" }
     );
 
+        const isIOS =
+      /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
     if (
+      isIOS &&
       navigator.canShare &&
       navigator.canShare({ files: [file] })
     ) {
