@@ -246,8 +246,11 @@ const file = new File(
   { type: "image/png" }
 );
 
-// スマホなど、画像共有に対応している場合
+// スマホは共有、PCは直接ダウンロード
+const isMobile = window.matchMedia("(pointer: coarse)").matches;
+
 if (
+  isMobile &&
   navigator.canShare &&
   navigator.canShare({ files: [file] }) &&
   navigator.share
@@ -258,13 +261,20 @@ if (
     text: "今日の占い結果です！"
   });
 } else {
-  // 共有に対応していない場合はダウンロード
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-  link.download = "今日の推しキャラ占い.png";
-  link.href = URL.createObjectURL(blob);
-  link.click();
 
-  URL.revokeObjectURL(link.href);
+  link.href = url;
+  link.download = "今日の推しキャラ占い.png";
+  link.style.display = "none";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
 }
 
      } catch (error) {
