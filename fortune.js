@@ -229,16 +229,52 @@ await new Promise((resolve, reject) => {
         ctx.font = "32px sans-serif";
         ctx.fillText(item, 450, 975);
 
-        // PNG保存
-        const link = document.createElement("a");
-        link.download = "今日の推しキャラ占い.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
+        // PNG画像を作成
+const blob = await new Promise((resolve, reject) => {
+  canvas.toBlob((result) => {
+    if (result) {
+      resolve(result);
+    } else {
+      reject(new Error("画像の作成に失敗しました"));
+    }
+  }, "image/png");
+});
 
-      } catch (error) {
-        console.error("画像保存エラー:", error);
-        alert("画像を作成できませんでした。");
+const file = new File(
+  [blob],
+  "今日の推しキャラ占い.png",
+  { type: "image/png" }
+);
 
+// スマホなど、画像共有に対応している場合
+if (
+  navigator.canShare &&
+  navigator.canShare({ files: [file] }) &&
+  navigator.share
+) {
+  await navigator.share({
+    files: [file],
+    title: "今日の推しキャラ占い",
+    text: "今日の占い結果です！"
+  });
+} else {
+  // 共有に対応していない場合はダウンロード
+  const link = document.createElement("a");
+  link.download = "今日の推しキャラ占い.png";
+  link.href = URL.createObjectURL(blob);
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+
+     } catch (error) {
+  if (error.name === "AbortError") {
+    // 共有メニューを閉じた場合は何もしない
+    console.log("画像の共有をキャンセルしました。");
+  } else {
+    console.error("画像保存エラー:", error);
+    alert("画像を作成できませんでした。");
+  }
       } finally {
         saveButton.disabled = false;
         saveButton.textContent = "結果を画像で保存";
