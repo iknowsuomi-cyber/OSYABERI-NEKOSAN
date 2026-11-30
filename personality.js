@@ -383,12 +383,36 @@ try {
     { type: "image/png" }
   );
 
-  // 画像共有に対応している場合
-  if (
-    navigator.canShare &&
-    navigator.canShare({ files: [file] }) &&
-    navigator.share
-  ) {
+  // スマホは共有、PCは直接ダウンロード
+const isMobile = window.matchMedia("(pointer: coarse)").matches;
+
+if (
+  isMobile &&
+  navigator.canShare &&
+  navigator.canShare({ files: [file] }) &&
+  navigator.share
+) {
+  await navigator.share({
+    files: [file],
+    title: "性格診断結果",
+    text: "私に似ているキャラクターはこの子でした！"
+  });
+} else {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `personality-${character.id}.png`;
+  link.style.display = "none";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 1000);
+}
     await navigator.share({
       files: [file],
       title: "性格診断結果",
