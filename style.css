@@ -3299,3 +3299,70 @@ footer {
   z-index: 1000;
   box-shadow: 0 3px 15px rgba(60, 45, 50, 0.05);
 }
+
+/* =========================
+   PROFILE SPOILER BUTTON
+========================= */
+
+#profile-spoiler-continue {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 16px 38px;
+
+  background: linear-gradient(
+    135deg,
+    #b98e96,
+    #a77c86
+  );
+
+  color: #fffaf8;
+  border: 1px solid #d6b9a9;
+  border-radius: 3px;
+
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 15px rgba(120, 75, 85, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+#profile-spoiler-continue:hover {
+  background: linear-gradient(
+    135deg,
+    #c49ba2,
+    #b48a94
+  );
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 20px rgba(120, 75, 85, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+#profile-spoiler-continue:active {
+  transform: translateY(0);
+}
+
+#profile-spoiler-continue:focus-visible {
+  outline: 2px solid #b98e96;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  #profile-spoiler-continue {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 20px;
+    font-size: 12px;
+  }
+}
