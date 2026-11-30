@@ -624,20 +624,40 @@ savePairImageButton.addEventListener("click", async () => {
       }, "image/png");
     });
 
-    // ダウンロード
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+    // iPhoneでは共有メニューから画像を保存
+    const file = new File(
+      [blob],
+      "oshaneko-recommended-pairs.png",
+      { type: "image/png" }
+    );
 
-    link.href = url;
-    link.download = "oshaneko-recommended-pairs.png";
+    if (
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      await navigator.share({
+        files: [file],
+        title: "おすすめペア診断"
+      });
 
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    } else {
 
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-    }, 1000);
+      // 共有機能が使えない環境ではダウンロード
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "oshaneko-recommended-pairs.png";
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+    }
 
   } catch (error) {
 
