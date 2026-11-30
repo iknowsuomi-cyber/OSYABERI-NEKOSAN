@@ -3366,3 +3366,120 @@ footer {
     font-size: 12px;
   }
 }
+
+/* =========================
+   SPOILER MODAL DESIGN
+========================= */
+
+.spoiler-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+
+  background: rgba(48, 42, 45, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.spoiler-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+
+  padding: 55px 48px;
+
+  background: #fcfaf7;
+  border: 1px solid #d8c3a5;
+  outline: 1px solid rgba(216, 195, 165, 0.35);
+  outline-offset: 6px;
+
+  text-align: center;
+
+  box-shadow: 0 25px 70px rgba(20, 15, 18, 0.25);
+
+  animation: spoilerAppear 0.6s ease both;
+}
+
+.spoiler-modal-content::before,
+.spoiler-modal-content::after {
+  content: "✦";
+  position: absolute;
+  color: #c5a77e;
+  font-size: 18px;
+}
+
+.spoiler-modal-content::before {
+  top: 18px;
+  left: 22px;
+}
+
+.spoiler-modal-content::after {
+  right: 22px;
+  bottom: 18px;
+}
+
+.spoiler-label {
+  margin-bottom: 18px;
+  color: #ad858b;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+}
+
+.spoiler-modal-content h2 {
+  margin-bottom: 22px;
+  color: #494047;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 23px;
+  font-weight: normal;
+  letter-spacing: 0.12em;
+}
+
+.spoiler-modal-content > p:not(.spoiler-label) {
+  color: #776e70;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+#spoiler-scenarios {
+  margin: 25px 0;
+  padding: 18px;
+  background: #f5f0ed;
+  border-left: 2px solid #c6a3a0;
+  color: #655a5e;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+@keyframes spoilerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .spoiler-modal {
+    padding: 24px;
+  }
+
+  .spoiler-modal-content {
+    padding: 45px 25px;
+  }
+
+  .spoiler-modal-content h2 {
+    font-size: 19px;
+  }
+}
