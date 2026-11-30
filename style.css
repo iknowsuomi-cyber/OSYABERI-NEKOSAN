@@ -2845,3 +2845,57 @@ footer {
   background: #80666b;
   color: #fff;
 }
+
+
+/* 性格診断・結果画面のボタン */
+#personality-result button {
+  display: inline-block;
+  min-width: 220px;
+  margin: 12px 8px;
+  padding: 14px 28px;
+  border-radius: 40px;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 画像で保存：くすみローズ */
+#save-personality-image {
+  background: #b9828c;
+  color: #fff;
+  border: 1px solid #b9828c;
+  box-shadow: 0 4px 12px rgba(185, 130, 140, 0.2);
+}
+
+/* もう一度診断：シャンパンゴールド */
+#personality-retry {
+  background: #f4eee2;
+  color: #77664f;
+  border: 1px solid #d8c7a5;
+}
+
+/* 診断メニューに戻る：ホワイト */
+#personality-back {
+  background: #fff;
+  color: #777;
+  border: 1px solid #d8d5d0;
+}
+
+/* マウスを乗せたとき */
+#personality-result button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  filter: brightness(1.03);
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  #personality-result button {
+    display: block;
+    width: 85%;
+    max-width: 320px;
+    margin: 12px auto;
+  }
+}
