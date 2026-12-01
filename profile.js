@@ -1216,8 +1216,14 @@ if (character && profileSpoilerModal) {
   const scenario = profilePairScenarios[pairNumber];
 
   profileSpoilerScenarios.innerHTML = `
-    <p>PAIR ${pairNumber}</p>
-    <p>・${scenario}</p>
+    <div class="spoiler-scenario-card">
+      <span class="spoiler-pair-label">PAIR ${pairNumber}</span>
+      <p class="spoiler-scenario-caption">RELATED SCENARIO</p>
+      <p class="spoiler-scenario-title">${scenario}</p>
+      <span class="spoiler-scenario-note">
+        このペアに関連するシナリオです
+      </span>
+    </div>
   `;
 
   profileSpoilerModal.style.display = "flex";
@@ -1228,3 +1234,12 @@ profileSpoilerContinue.addEventListener("click", () => {
   profileSpoilerModal.style.display = "none";
   profileContent.style.display = "block";
 });
+
+// キャラクター一覧に戻る
+const profileSpoilerBack = document.getElementById("profile-spoiler-back");
+
+if (profileSpoilerBack) {
+  profileSpoilerBack.addEventListener("click", () => {
+    window.location.href = "characters.html";
+  });
+}

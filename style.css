@@ -3483,3 +3483,122 @@ footer {
     font-size: 19px;
   }
 }
+
+/* =========================
+   SPOILER SCENARIO CARD
+========================= */
+
+.spoiler-scenario-card {
+  padding: 22px 16px;
+  background: linear-gradient(
+    145deg,
+    #fffdfb,
+    #f3ece8
+  );
+  border: 1px solid #e2d3c8;
+  text-align: center;
+}
+
+.spoiler-pair-label {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid #d4bda3;
+  color: #a78668;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.spoiler-scenario-caption {
+  margin: 18px 0 8px;
+  color: #b18b91;
+  font-family: Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+}
+
+.spoiler-scenario-title {
+  margin: 0;
+  color: #51464b;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+.spoiler-scenario-note {
+  display: block;
+  margin-top: 14px;
+  color: #9b8e8e;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 600px) {
+  .spoiler-scenario-card {
+    padding: 18px 12px;
+  }
+
+  .spoiler-scenario-title {
+    font-size: 14px;
+  }
+}
+
+/* CHARACTER LIST SPOILER: 初期状態は非表示 */
+
+#spoiler-modal {
+  display: none;
+}
+
+/* =========================
+   PROFILE SPOILER BUTTONS
+========================= */
+
+.profile-spoiler-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.profile-spoiler-buttons button {
+  margin-top: 0;
+}
+
+#profile-spoiler-back {
+  padding: 16px 25px;
+  background: transparent;
+  color: #927d7d;
+  border: 1px solid #d8c8bd;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#profile-spoiler-back:hover {
+  background: #f2ebe6;
+  color: #6e5b60;
+  border-color: #bda79b;
+  transform: translateY(-2px);
+}
+
+#profile-spoiler-continue {
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .profile-spoiler-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .profile-spoiler-buttons button {
+    width: 100%;
+    max-width: 320px;
+  }
+}
