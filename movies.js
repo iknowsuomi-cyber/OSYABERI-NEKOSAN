@@ -118,9 +118,10 @@ link.addEventListener("click", event => {
     characters.textContent = "CHARACTERS： " + video.characters.join(" / ");
 
     const date = document.createElement("p");
-    date.textContent = video.date || "";
+date.className = "movie-date";
+date.textContent = video.date ? `LIVE DATE　${video.date}` : "LIVE DATE　未設定";
 
-    info.append(type, title, scenario, characters, date);
+info.append(type, title, date, scenario, characters);
     card.append(link, info);
     movieList.appendChild(card);
   });
