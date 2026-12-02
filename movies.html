@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVIES | おしゃねこ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      おしゃねこ
+      <span>CHARACTER ARCHIVE</span>
+    </a>
+
+    <nav>
+      <a href="characters.html">CHARACTERS</a>
+      <a href="index.html#discover">DISCOVER</a>
+      <a href="index.html#play">PLAY</a>
+      <a href="index.html#collection">COLLECTION</a>
+      <a href="index.html#stories">STORIES</a>
+    </nav>
+  </header>
+
+  
+<main>
+
+  <section class="movies-hero">
+    <p class="eyebrow">MOVIES / VIDEO ARCHIVE</p>
+
+    <h1>Memories in Motion.</h1>
+
+    <p>
+      セッションやゲーム実況。
+      大切な時間を、映像の記録として。
+    </p>
+
+    <span>VIDEO COLLECTION</span>
+  </section>
+
+
+  <section class="movies-categories">
+
+    <button class="movie-category active" data-category="all">
+      ALL VIDEOS
+    </button>
+
+    <button class="movie-category" data-category="session">
+      TRPG SESSION
+    </button>
+
+    <button class="movie-category" data-category="game">
+      GAME PLAY
+    </button>
+
+    <button class="movie-category" data-category="pair">
+      BY PAIR
+    </button>
+
+    <button class="movie-category" data-category="character">
+      BY CHARACTER
+    </button>
+
+  </section>
+
+
+  <section class="movie-filter-options" id="movie-filter-options">
+
+    <div class="movie-filter-group" id="pair-filter-group">
+      <label for="pair-filter">SELECT PAIR</label>
+      <select id="pair-filter">
+        <option value="">ペアを選択してください</option>
+      </select>
+    </div>
+
+    <div class="movie-filter-group" id="character-filter-group">
+      <label for="character-filter">SELECT CHARACTER</label>
+      <select id="character-filter">
+        <option value="">キャラクターを選択してください</option>
+      </select>
+    </div>
+
+  </section>
+
+  <section class="movies-content">
+
+    <div class="movies-heading">
+      <div>
+        <p class="eyebrow">ARCHIVE</p>
+        <h2>All Videos</h2>
+      </div>
+
+      <p id="movie-count">0 VIDEOS</p>
+    </div>
+
+    <div id="movie-list" class="movie-grid">
+
+      <!-- 動画カードがここに表示されます -->
+
+    </div>
+
+  </section>
+
+
+  <!-- MOVIE PLAYER MODAL -->
+  <div class="movie-modal" id="movie-modal">
+
+    <div class="movie-modal-content">
+
+      <button class="movie-modal-close" id="movie-modal-close">
+        ×
+      </button>
+
+      <div class="movie-modal-player">
+        
+<iframe
+  id="movie-player"
+  src=""
+  title="YouTube video player"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen>
+</iframe>
+
+      </div>
+
+      <div class="movie-modal-info">
+        <p class="eyebrow">NOW PLAYING</p>
+        <h2 id="movie-modal-title"></h2>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+</body>
+<script src="videos.js"></script>
+<script src="movies.js"></script>
+</html>
