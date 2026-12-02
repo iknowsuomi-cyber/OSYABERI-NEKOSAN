@@ -3656,3 +3656,44 @@ footer {
     font-size: 18px;
   }
 }
+
+
+/* 性格診断：前の質問へ戻るボタン */
+.quiz-back-button {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 11px 24px;
+  border: 1px solid #d8c3b5;
+  border-radius: 30px;
+  background: #fffaf7;
+  color: #94766b;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quiz-back-button:hover {
+  background: #f3e8e2;
+  border-color: #b99a8d;
+  color: #76594f;
+  transform: translateY(-2px);
+}
+
+/* 選択済みの回答 */
+.quiz-choice.selected {
+  border-color: #b58c7d;
+  background: #f5e9e3;
+  color: #76594f;
+  box-shadow: 0 3px 12px rgba(150, 110, 95, 0.12);
+}
+
+/* 気分診断：選択済みの回答 */
+.mood-choice.selected {
+  border-color: #b58c7d;
+  background: #f5e9e3;
+  color: #76594f;
+  box-shadow: 0 3px 12px rgba(150, 110, 95, 0.12);
+}

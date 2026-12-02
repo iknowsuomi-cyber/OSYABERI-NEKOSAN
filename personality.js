@@ -145,6 +145,7 @@ const personalityRetry = document.getElementById("personality-retry");
 // 現在の質問番号
 let currentQuestion = 0;
 
+
 // 質問を表示する
 function showPersonalityQuestion() {
   const question = personalityQuestions[currentQuestion];
@@ -164,12 +165,20 @@ function showPersonalityQuestion() {
     button.className = "quiz-choice";
     button.textContent = choice.text;
 
+    // 以前選んだ回答を表示する
+    if (personalityAnswers[currentQuestion]?.choiceIndex === choiceIndex) {
+      button.classList.add("selected");
+    }
+
     button.addEventListener("click", () => {
-      personalityAnswers.push({
-  axis: choice.axis,
-  value: choice.value,
-  traits: personalityAnswerTraits[currentQuestion][choiceIndex]
-});
+      // 今の質問番号に回答を保存・更新する
+      personalityAnswers[currentQuestion] = {
+        axis: choice.axis,
+        value: choice.value,
+        traits: personalityAnswerTraits[currentQuestion][choiceIndex],
+        choiceIndex: choiceIndex
+      };
+
       currentQuestion++;
 
       if (currentQuestion < personalityQuestions.length) {
@@ -181,7 +190,24 @@ function showPersonalityQuestion() {
 
     quizChoices.appendChild(button);
   });
+
+  // 2問目以降に「前の質問へ戻る」ボタンを表示
+  if (currentQuestion > 0) {
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "quiz-back-button";
+    backButton.textContent = "← 前の質問へ戻る";
+
+    backButton.addEventListener("click", () => {
+      currentQuestion--;
+      showPersonalityQuestion();
+    });
+
+    quizChoices.appendChild(backButton);
+  }
 }
+
 
 // 診断を開始する
 personalityStart.addEventListener("click", () => {

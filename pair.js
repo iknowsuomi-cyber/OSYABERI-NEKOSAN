@@ -368,6 +368,7 @@ const pairData = [
 // ===================================
 
 let currentQuestion = 0;
+let pairAnswers = [];
 let pairScores = {};
 
 // HTML要素を取得
@@ -384,6 +385,7 @@ const pairProgressFill = document.getElementById("pair-quiz-progress-fill");
 // 診断開始
 pairStartButton.addEventListener("click", () => {
   currentQuestion = 0;
+  pairAnswers = [];
 
   pairScores = {};
 
@@ -424,6 +426,11 @@ function showPairQuestion() {
     button.className = "quiz-choice";
     button.textContent = choice;
 
+    // 以前選んだ回答を表示する
+    if (pairAnswers[currentQuestion] === index) {
+      button.classList.add("selected");
+    }
+
     button.addEventListener("click", () => {
       selectPairAnswer(index);
     });
@@ -431,18 +438,49 @@ function showPairQuestion() {
     pairChoices.appendChild(button);
 
   });
-}
 
+  // 2問目以降に「前の質問へ戻る」ボタンを表示
+  if (currentQuestion > 0) {
+
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "quiz-back-button";
+    backButton.textContent = "← 前の質問へ戻る";
+
+    backButton.addEventListener("click", () => {
+      currentQuestion--;
+      showPairQuestion();
+    });
+
+    pairChoices.appendChild(backButton);
+  }
+}
 
 // 回答を選択
 function selectPairAnswer(choiceIndex) {
 
+  // 今の質問の回答を保存・更新する
+  pairAnswers[currentQuestion] = choiceIndex;
+
+  // 全ペアの得点をリセット
   pairData.forEach(pair => {
+    pairScores[pair.id] = 0;
+  });
 
-    const points =
-      pair.scores[currentQuestion][choiceIndex];
+  // 保存されている回答から得点を再計算
+  pairAnswers.forEach((answer, questionIndex) => {
 
-    pairScores[pair.id] += points;
+    if (answer === undefined) return;
+
+    pairData.forEach(pair => {
+
+      const points =
+        pair.scores[questionIndex][answer];
+
+      pairScores[pair.id] += points;
+
+    });
 
   });
 

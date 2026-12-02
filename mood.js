@@ -74,6 +74,7 @@ const saveMoodImageButton = document.getElementById("save-mood-image");
 // 診断の進行管理
 
 let moodCurrentQuestion = 0;
+let moodAnswers = [];
 let moodScores = {
   comfort: 0,
   encourage: 0,
@@ -286,11 +287,11 @@ function showMoodQuestion() {
   moodQuestionNumber.textContent =
     `QUESTION ${String(moodCurrentQuestion + 1).padStart(2, "0")} / ${moodQuestions.length}`;
 
-    // 進捗バーを更新
-const progress =
-  ((moodCurrentQuestion + 1) / moodQuestions.length) * 100;
+  // 進捗バーを更新
+  const progress =
+    ((moodCurrentQuestion + 1) / moodQuestions.length) * 100;
 
-moodProgressBar.style.width = `${progress}%`;
+  moodProgressBar.style.width = `${progress}%`;
 
   moodQuestion.textContent = questionData.question;
 
@@ -303,8 +304,26 @@ moodProgressBar.style.width = `${progress}%`;
     button.className = "mood-choice";
     button.textContent = choice.text;
 
+    // 以前選んだ回答を表示する
+    if (moodAnswers[moodCurrentQuestion] === choice.type) {
+      button.classList.add("selected");
+    }
+
     button.addEventListener("click", () => {
-      moodScores[choice.type]++;
+      // 今の質問の回答を保存・更新する
+      moodAnswers[moodCurrentQuestion] = choice.type;
+
+      // 保存されている回答から得点を再集計する
+      Object.keys(moodScores).forEach((key) => {
+        moodScores[key] = 0;
+      });
+
+      moodAnswers.forEach((type) => {
+        if (type && moodScores[type] !== undefined) {
+          moodScores[type]++;
+        }
+      });
+
       moodCurrentQuestion++;
 
       if (moodCurrentQuestion < moodQuestions.length) {
@@ -316,11 +335,28 @@ moodProgressBar.style.width = `${progress}%`;
 
     moodChoices.appendChild(button);
   });
+
+  // 2問目以降に「前の質問へ戻る」ボタンを表示
+  if (moodCurrentQuestion > 0) {
+    const backButton = document.createElement("button");
+
+    backButton.type = "button";
+    backButton.className = "quiz-back-button";
+    backButton.textContent = "← 前の質問へ戻る";
+
+    backButton.addEventListener("click", () => {
+      moodCurrentQuestion--;
+      showMoodQuestion();
+    });
+
+    moodChoices.appendChild(backButton);
+  }
 }
 
 // 診断を開始する
 moodStartButton.addEventListener("click", () => {
   moodCurrentQuestion = 0;
+  moodAnswers = [];
 
   Object.keys(moodScores).forEach((key) => {
     moodScores[key] = 0;
