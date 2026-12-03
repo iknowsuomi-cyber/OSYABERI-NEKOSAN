@@ -3,13 +3,13 @@ const videos = [
 
   {
     id: "movie001",
-    title: "ロトカ・ヴォルテラの愛堕討ち",
+    title: "「芋虫。」",
     type: "session",
-    scenario: "ロトカ・ヴォルテラの愛堕討ち",
+    scenario: "「芋虫。」",
     characters: [],
-    pair: "PAIR 01",
-    date: "",
-    youtubeId: "diLSiIxvhoU",
+    pair: "PAIR 05",
+    date: "2025/04/28",
+    youtubeId: "vfx90UiQnro",
     description: ""
   }
 
@@ -493,5 +493,5 @@ const videos = [
     youtubeId: "jAuTIooKdlE",
     description: "ペア名：君がゴミならわたしが拾う / KP：清生 愛純（じゅる） / PL：愛酔 藤麻（のどぬき）"
   }
-  
+
 ];
