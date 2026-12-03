@@ -497,7 +497,7 @@ const personalityCharacters = [
   { id: "13", name: "橘 半助", mbti: "ESFP", image: "images/characters/13.png" },
   { id: "14", name: "桑原 百和", mbti: "ESFP", image: "images/characters/14.png" },
   { id: "15", name: "ロンド", mbti: "ENTP", image: "images/characters/15.png" },
-  { id: "16", name: "蓮草（白鳥 湖遥）", mbti: "ISTP", image: "images/characters/16.png" },
+  { id: "16", name: "蓮草", mbti: "ISTP", image: "images/characters/16.png" },
   { id: "17", name: "日廻 棘", mbti: "ESTP", image: "images/characters/17.png" },
   { id: "18", name: "愛月 輝夜", mbti: "INFJ", image: "images/characters/18.png" },
   { id: "19", name: "糸魚川 燕", mbti: "ISTJ", image: "images/characters/19.png" },
