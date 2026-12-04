@@ -140,14 +140,16 @@ nav a:hover {
 }
 
 .pair-image {
-  width: calc((100% - 24px) / 3);
+  width: 44%;
   height: 100%;
   object-fit: contain;
-  object-position: bottom center;
+  object-position: center bottom;
+
+  transform: scale(2.5);
+  transform-origin: center bottom;
 
   filter: drop-shadow(0 8px 12px rgba(70, 50, 50, 0.08));
 }
-
 
 
 /* CONTENTS */
@@ -4000,4 +4002,58 @@ footer {
   font-size: 11px;
   letter-spacing: 0.12em;
   font-weight: 500;
+}
+
+/* PAIR IMAGES - LAYOUT */
+
+.hero-characters {
+  position: relative;
+  flex: 0 0 58%;
+  height: 480px;
+  min-width: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.pair-image {
+  width: calc((100% - 24px) / 3);
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+
+  filter: drop-shadow(0 8px 12px rgba(70, 50, 50, 0.08));
+}
+
+/* PAIR FADE IN ANIMATION */
+
+@keyframes pairFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(3);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(3);
+  }
+}
+
+.pair-image {
+  opacity: 0;
+  animation: pairFadeIn 1.2s ease-out forwards;
+}
+
+.pair-image:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.pair-image:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.pair-image:nth-child(3) {
+  animation-delay: 0.65s;
 }
