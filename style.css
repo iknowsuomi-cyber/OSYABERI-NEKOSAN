@@ -4057,3 +4057,29 @@ footer {
 .pair-image:nth-child(3) {
   animation-delay: 0.65s;
 }
+
+/* TOP PAGE - SMARTPHONE */
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    height: auto;
+    min-height: auto;
+    padding: 65px 5% 30px;
+    gap: 25px;
+  }
+
+  .hero-content {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-characters {
+    width: 100%;
+    flex: none;
+    height: 280px;
+    margin-top: 10px;
+  }
+}
