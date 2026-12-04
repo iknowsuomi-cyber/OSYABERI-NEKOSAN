@@ -42,29 +42,17 @@
  
 <div class="hero-characters" id="hero-characters">
 
-  <img src="images/main/character01.png"
-       alt="キャラクター1"
-       class="character character-one">
+  <img src="images/pairs/pair01.png"
+       alt="PAIR 01"
+       class="pair-image pair-one">
 
-  <img src="images/main/character02.png"
-       alt="キャラクター2"
-       class="character character-two">
+  <img src="images/pairs/pair02.png"
+       alt="PAIR 02"
+       class="pair-image pair-two">
 
-  <img src="images/main/character03.png"
-       alt="キャラクター3"
-       class="character character-three">
-
-  <img src="images/main/character04.png"
-       alt="キャラクター4"
-       class="character character-four">
-
-  <img src="images/main/character05.png"
-       alt="キャラクター5"
-       class="character character-five">
-
-  <img src="images/main/character06.png"
-       alt="キャラクター6"
-       class="character character-six">
+  <img src="images/pairs/pair03.png"
+       alt="PAIR 03"
+       class="pair-image pair-three">
 
 </div>
 
@@ -208,32 +196,26 @@
   <script>
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hero-characters");
+  const images = container.querySelectorAll(".pair-image");
 
-  // PAIR 01〜14からランダムに3組を選ぶ
+  // PAIR 01〜14を用意
   const pairs = Array.from({ length: 14 }, (_, i) => i + 1);
 
+  // ランダムに並び替え
   for (let i = pairs.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
   }
 
+  // 先頭の3組を選ぶ
   const selectedPairs = pairs.slice(0, 3);
 
-  // 選ばれたペアのキャラクター6人を表示
-  const images = container.querySelectorAll(".character");
+  // 画像を設定
+  images.forEach((image, index) => {
+    const pairNumber = String(selectedPairs[index]).padStart(2, "0");
 
-  selectedPairs.forEach((pair, index) => {
-    const firstCharacter = (pair - 1) * 2 + 1;
-    const secondCharacter = firstCharacter + 1;
-
-    const firstImage = images[index * 2];
-    const secondImage = images[index * 2 + 1];
-
-    firstImage.src = `images/character/${String(firstCharacter).padStart(2, "0")}.png`;
-secondImage.src = `images/character/${String(secondCharacter).padStart(2, "0")}.png`;
-
-    firstImage.alt = `キャラクター${firstCharacter}`;
-    secondImage.alt = `キャラクター${secondCharacter}`;
+    image.src = `images/pairs/pair${pairNumber}.png`;
+    image.alt = `PAIR ${pairNumber}`;
   });
 });
 </script>

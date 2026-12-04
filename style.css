@@ -125,76 +125,28 @@ nav a:hover {
 
 
 
-/* CHARACTER IMAGES */
+/* PAIR IMAGES */
 
 .hero-characters {
   position: relative;
   flex: 0 0 58%;
   height: 480px;
   min-width: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
 }
 
-.character {
-  position: absolute;
-  bottom: 0;
-  width: auto;
-  max-width: 25%;
+.pair-image {
+  width: calc((100% - 24px) / 3);
+  height: 100%;
   object-fit: contain;
-  object-position: bottom;
+  object-position: bottom center;
+
   filter: drop-shadow(0 8px 12px rgba(70, 50, 50, 0.08));
 }
-
-/* 身長に合わせたサイズ調整 */
-/* 167cmを100%として計算 */
-
-/* キャラクターの配置 */
-
-.character-one {
-  left: 8%;
-  height: 108%;
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-.character-two {
-  left: 25%;
-  height: 96%;
-  transform: translateX(-50%);
-  z-index: 2;
-}
-
-.character-three {
-  left: 38%;
-  height: 100%;
-  transform: translateX(-50%);
-  z-index: 4;
-}
-
-.character-four {
-  left: 61%;
-  height: 100%;
-  max-width: none;
-  transform: translateX(-50%);
-  z-index: 5;
-}
-
-.character-five {
-  left: 76%;
-  height: 106%;
-  transform: translateX(-50%);
-  z-index: 3;
-}
-
-
-.character-six {
-  left: 93%;
-  height: 90%;
-  max-width: 30%;
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-
 
 
 
