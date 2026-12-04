@@ -40,7 +40,7 @@
   </div>
 
  
-<div class="hero-characters">
+<div class="hero-characters" id="hero-characters">
 
   <img src="images/main/character01.png"
        alt="キャラクター1"
@@ -205,5 +205,37 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("hero-characters");
+
+  // PAIR 01〜14からランダムに3組を選ぶ
+  const pairs = Array.from({ length: 14 }, (_, i) => i + 1);
+
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+
+  const selectedPairs = pairs.slice(0, 3);
+
+  // 選ばれたペアのキャラクター6人を表示
+  const images = container.querySelectorAll(".character");
+
+  selectedPairs.forEach((pair, index) => {
+    const firstCharacter = (pair - 1) * 2 + 1;
+    const secondCharacter = firstCharacter + 1;
+
+    const firstImage = images[index * 2];
+    const secondImage = images[index * 2 + 1];
+
+    firstImage.src = `images/character/${String(firstCharacter).padStart(2, "0")}.png`;
+secondImage.src = `images/character/${String(secondCharacter).padStart(2, "0")}.png`;
+
+    firstImage.alt = `キャラクター${firstCharacter}`;
+    secondImage.alt = `キャラクター${secondCharacter}`;
+  });
+});
+</script>
 </body>
 </html>
