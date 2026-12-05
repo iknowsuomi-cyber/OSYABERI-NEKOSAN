@@ -2,6 +2,7 @@
 // 動画アーカイブの要素
 const movieList = document.getElementById("movie-list");
 const movieCount = document.getElementById("movie-count");
+const movieSort = document.getElementById("movie-sort");
 const categoryButtons = document.querySelectorAll(".movie-category");
 
 const pairFilter = document.getElementById("pair-filter");
@@ -16,27 +17,74 @@ const movieModalTitle = document.getElementById("movie-modal-title");
 let currentCategory = "all";
 
 // ペアの選択肢を作成
+const pairNames = [
+  "なりづる",
+  "純救",
+  "雨海",
+  "そうめる",
+  "芋虫。",
+  "くらここ",
+  "████が消えた夏",
+  "ろれ",
+  "いばかぐ",
+  "胡桃炸裂症候群",
+  "うらひよ",
+  "やすめ～",
+  "くるはる",
+  "君がゴミならわたしが拾う"
+];
+
 for (let i = 1; i <= 14; i++) {
   const number = String(i).padStart(2, "0");
   const option = document.createElement("option");
 
   option.value = `PAIR ${number}`;
-  option.textContent = `PAIR ${number}`;
+  option.textContent = `${pairNames[i - 1]}（PAIR ${number}）`;
 
   pairFilter.appendChild(option);
 }
 
 // キャラクターの選択肢を作成
+const characterNames = [
+  "逢坂 西成",
+  "柊居鶴",
+  "浦上 純羽",
+  "高原 多救",
+  "雨海 カカ",
+  "雨海 夢叶",
+  "白賀井 創明",
+  "乙樹 愛籠",
+  "恋空 麗乃",
+  "紅達 磨咲",
+  "心躍 愛音",
+  "沈暗 虚",
+  "橘 半助",
+  "桑原 百和",
+  "ロンド",
+  "蓮草（白鳥 湖遥）",
+  "日廻 棘",
+  "愛月 輝夜",
+  "糸魚川 燕",
+  "華恋 愛姫",
+  "陽巡 君匡",
+  "大浦 獅子",
+  "等育 安愛",
+  "鬼氣 永冥",
+  "泉妻 春霞",
+  "小夫家 来海",
+  "愛酔 藤麻",
+  "清生 愛純"
+];
+
 for (let i = 1; i <= 28; i++) {
   const number = String(i).padStart(2, "0");
   const option = document.createElement("option");
 
   option.value = number;
-  option.textContent = `CHARACTER ${number}`;
+  option.textContent = `${characterNames[i - 1]}（${number}）`;
 
   characterFilter.appendChild(option);
 }
-
 // 動画を表示する
 function displayMovies() {
   let filteredVideos = videos;
@@ -62,8 +110,19 @@ function displayMovies() {
     );
   }
 
+    // 日付順に並び替える
+  filteredVideos = [...filteredVideos].sort((a, b) => {
+    const dateA = (a.date || "").replaceAll("/", "");
+    const dateB = (b.date || "").replaceAll("/", "");
+
+    if (movieSort.value === "oldest") {
+      return dateA.localeCompare(dateB);
+    }
+
+    return dateB.localeCompare(dateA);
+  });
   movieList.innerHTML = "";
-  movieCount.textContent = `${filteredVideos.length} VIDEOS`;
+ movieCount.textContent = `全${filteredVideos.length}件`;
 
   // 該当する動画がない場合
   if (filteredVideos.length === 0) {
@@ -106,7 +165,7 @@ link.addEventListener("click", event => {
 
     const type = document.createElement("p");
     type.className = "movie-type";
-    type.textContent = video.type === "session" ? "TRPG SESSION" : "GAME PLAY";
+    type.textContent = video.type === "session" ? "TRPGセッション" : "ゲーム実況";
 
     const title = document.createElement("h3");
     title.textContent = video.title;
@@ -115,11 +174,15 @@ link.addEventListener("click", event => {
     scenario.textContent = video.scenario || "";
 
     const characters = document.createElement("p");
-    characters.textContent = "CHARACTERS： " + video.characters.join(" / ");
+characters.textContent = "出演キャラクター： " +
+  video.characters.map(id => {
+    const index = Number(id) - 1;
+    return characterNames[index] || `CHARACTER ${id}`;
+  }).join(" / ");
 
     const date = document.createElement("p");
 date.className = "movie-date";
-date.textContent = video.date ? `LIVE DATE　${video.date}` : "LIVE DATE　未設定";
+date.textContent = video.date ? `配信日　${video.date}` : "配信日　未設定";
 
 info.append(type, title, date, scenario, characters);
     card.append(link, info);
@@ -155,6 +218,7 @@ categoryButtons.forEach(button => {
 // 選択欄の動作
 pairFilter.addEventListener("change", displayMovies);
 characterFilter.addEventListener("change", displayMovies);
+movieSort.addEventListener("change", displayMovies);
 
 // 最初の表示
 pairFilterGroup.style.display = "none";

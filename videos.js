@@ -6,7 +6,7 @@ const videos = [
     title: "「芋虫。」",
     type: "session",
     scenario: "「芋虫。」",
-    characters: [],
+    characters: ["09", "10"],
     pair: "PAIR 05",
     date: "2025/04/28",
     youtubeId: "vfx90UiQnro",
@@ -21,7 +21,7 @@ const videos = [
     scenario: "ロトあだ継続",
     characters: ["01", "02"],
     pair: "PAIR 01",
-    date: "",
+    date: "2024/03/23",
     youtubeId: "n3KPFNPmx2Y",
     description: ""
   }
@@ -34,7 +34,7 @@ const videos = [
     scenario: "ロトあだ継続",
     characters: ["01", "02"],
     pair: "PAIR 01",
-    date: "",
+    date: "2024/03/30",
     youtubeId: "jkhg3WolvjQ",
     description: ""
   }
@@ -60,7 +60,7 @@ const videos = [
     scenario: "宵花燭",
     characters: ["01", "02"],
     pair: "PAIR 01",
-    date: "",
+    date: "2024/04/15",
     youtubeId: "QgwZhpQvl7I",
     description: "KP：柊 居鶴（じゅる） / PL：逢坂 西成（のどぬき）"
   }

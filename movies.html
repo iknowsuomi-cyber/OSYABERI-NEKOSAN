@@ -43,41 +43,25 @@
 
 
   <section class="movies-categories">
-
-    <button class="movie-category active" data-category="all">
-      ALL VIDEOS
-    </button>
-
-    <button class="movie-category" data-category="session">
-      TRPG SESSION
-    </button>
-
-    <button class="movie-category" data-category="game">
-      GAME PLAY
-    </button>
-
-    <button class="movie-category" data-category="pair">
-      BY PAIR
-    </button>
-
-    <button class="movie-category" data-category="character">
-      BY CHARACTER
-    </button>
-
-  </section>
+  <button class="movie-category active" data-category="all">すべての動画</button>
+  <button class="movie-category" data-category="session">TRPGセッション</button>
+  <button class="movie-category" data-category="game">ゲーム実況</button>
+  <button class="movie-category" data-category="pair">ペアから探す</button>
+  <button class="movie-category" data-category="character">キャラクターから探す</button>
+</section>
 
 
   <section class="movie-filter-options" id="movie-filter-options">
 
     <div class="movie-filter-group" id="pair-filter-group">
-      <label for="pair-filter">SELECT PAIR</label>
+      <label for="pair-filter">ペアを選択</label>
       <select id="pair-filter">
         <option value="">ペアを選択してください</option>
       </select>
     </div>
 
     <div class="movie-filter-group" id="character-filter-group">
-      <label for="character-filter">SELECT CHARACTER</label>
+      <label for="character-filter">キャラクターを選択</label>
       <select id="character-filter">
         <option value="">キャラクターを選択してください</option>
       </select>
@@ -88,10 +72,21 @@
   <section class="movies-content">
 
     <div class="movies-heading">
-      <div>
-        <p class="eyebrow">ARCHIVE</p>
-        <h2>All Videos</h2>
-      </div>
+  <div>
+    <p class="eyebrow">動画一覧</p>
+    <h2>すべての動画</h2>
+  </div>
+
+  <div class="movie-list-controls">
+    <label for="movie-sort">並び順</label>
+    <select id="movie-sort">
+      <option value="newest">新しい順</option>
+      <option value="oldest">古い順</option>
+    </select>
+
+    <p id="movie-count">0 VIDEOS</p>
+  </div>
+</div>
 
       <p id="movie-count">0 VIDEOS</p>
     </div>
