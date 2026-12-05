@@ -4149,10 +4149,19 @@ footer {
 /* GACHA IMAGE SAVE */
 
 .gacha-image-content {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
+  left: -10000px;
   top: 0;
   width: 900px;
+  height: auto;
+  overflow: visible;
+}
+
+.gacha-image-sheet {
+  width: 900px;
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
 }
 
 .gacha-image-sheet {
