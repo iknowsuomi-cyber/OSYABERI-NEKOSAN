@@ -493,5 +493,18 @@ const videos = [
     youtubeId: "jAuTIooKdlE",
     description: "ペア名：君がゴミならわたしが拾う / KP：清生 愛純（じゅる） / PL：愛酔 藤麻（のどぬき）"
   }
+  
+    ,
+  {
+    id: "movie039",
+    title: "アルシラはねむる",
+    type: "session",
+    scenario: "アルシラはねむる",
+    characters: ["07", "08"],
+    pair: "PAIR 04",
+    date: "2026/12/05",
+    youtubeId: "aD8OigN3s2I",
+    description: "ペア名：そうめる / KP：乙樹 愛籠（じゅる） / PL：白賀井 創明（のどぬき）"
+  }
 
 ];

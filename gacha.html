@@ -38,14 +38,27 @@
         10連ガチャを回す
       </button>
 
-      <div id="gacha-result" class="gacha-result">
+            <div id="gacha-result" class="gacha-result">
         <p>ボタンを押してガチャを回そう！</p>
       </div>
+
+      <button
+        id="save-gacha-image"
+        class="gacha-button"
+        type="button"
+        style="display: none;"
+      >
+        結果を画像で保存
+      </button>
+
+      <!-- 画像保存専用エリア -->
+      <div id="gacha-image-content" class="gacha-image-content"></div>
 
     </section>
 
   </main>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="gacha.js"></script>
 </body>
 </html>

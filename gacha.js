@@ -35,6 +35,10 @@ const gachaCharacters = [
 const gachaButton = document.getElementById("gacha-button");
 const gachaResult = document.getElementById("gacha-result");
 
+// 画像保存用の要素
+const saveGachaButton = document.getElementById("save-gacha-image");
+const gachaImageContent = document.getElementById("gacha-image-content");
+
 // ガチャを回したときの処理
 gachaButton.addEventListener("click", () => {
 
@@ -71,9 +75,112 @@ gachaButton.addEventListener("click", () => {
       </div>
     `;
 
+        // 画像保存専用の結果を作成
+    gachaImageContent.innerHTML = `
+      <div class="gacha-image-sheet">
+        <p class="gacha-image-logo">おしゃねこ</p>
+        <p class="gacha-image-subtitle">CHARACTER GACHA</p>
+        <h2>YOUR 10 CHARACTERS</h2>
+
+        <div class="gacha-image-grid">
+          ${results.map(character => `
+            <div class="gacha-image-card">
+              <img src="${character.image}" alt="${character.name}">
+              <p>${character.name}</p>
+              <span>NO. ${character.id}</span>
+            </div>
+          `).join("")}
+        </div>
+
+        <p class="gacha-image-footer">CHARACTER ARCHIVE / OSHANEKO</p>
+      </div>
+    `;
+
+    saveGachaButton.style.display = "block";
     gachaButton.disabled = false;
     gachaButton.textContent = "もう一度10連ガチャを回す";
 
   }, 1500);
 
+});
+
+// ガチャ結果を画像として保存
+saveGachaButton.addEventListener("click", async () => {
+  saveGachaButton.disabled = true;
+  saveGachaButton.textContent = "画像を作成しています...";
+
+  try {
+    // 保存用画像内のキャラクター画像を読み込む
+    const images = gachaImageContent.querySelectorAll("img");
+
+    await Promise.all(
+      Array.from(images).map(img => {
+        if (img.complete) {
+          return Promise.resolve();
+        }
+
+        return new Promise(resolve => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+      })
+    );
+
+    // HTMLを画像に変換
+    const canvas = await html2canvas(
+      gachaImageContent.querySelector(".gacha-image-sheet"),
+      {
+        backgroundColor: "#FAF8F6",
+        scale: 2,
+        useCORS: true
+      }
+    );
+
+    // PNGデータを作成
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve, "image/png");
+    });
+
+    if (!blob) {
+      throw new Error("画像の作成に失敗しました");
+    }
+
+    const file = new File(
+      [blob],
+      "oshaneko-gacha-result.png",
+      { type: "image/png" }
+    );
+
+    // スマホでは共有メニューから保存
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+    if (
+      isMobile &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      await navigator.share({
+        files: [file],
+        title: "おしゃねこ ガチャ結果"
+      });
+    } else {
+      // PCでは直接ダウンロード
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "oshaneko-gacha-result.png";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    }
+
+  } catch (error) {
+    console.error("画像保存エラー:", error);
+    alert("画像を保存できませんでした。もう一度お試しください。");
+
+  } finally {
+    saveGachaButton.disabled = false;
+    saveGachaButton.textContent = "結果を画像で保存";
+  }
 });
