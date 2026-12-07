@@ -4152,13 +4152,13 @@ footer {
   position: fixed;
   left: -10000px;
   top: 0;
-  width: 900px;
+  width: 1200px;
   height: auto;
   overflow: visible;
 }
 
 .gacha-image-sheet {
-  width: 900px;
+  width: 1200px;
   min-height: 0;
   height: auto;
   box-sizing: border-box;
