@@ -113,18 +113,21 @@ saveGachaButton.addEventListener("click", async () => {
     // 保存用画像内のキャラクター画像を読み込む
     const images = gachaResult.querySelectorAll("img");
 
-    await Promise.all(
-      Array.from(images).map(img => {
-        if (img.complete) {
-          return Promise.resolve();
-        }
+// すべてのキャラクター画像の読み込みとデコードを待つ
+await Promise.all(
+  Array.from(images).map(async img => {
+    if (!img.complete) {
+      await new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }
 
-        return new Promise(resolve => {
-          img.onload = resolve;
-          img.onerror = resolve;
-        });
-      })
-    );
+    if (img.naturalWidth > 0 && img.decode) {
+      await img.decode();
+    }
+  })
+);
 
     // HTMLを画像に変換
     const canvas = await html2canvas(
