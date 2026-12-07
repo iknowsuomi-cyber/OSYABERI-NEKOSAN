@@ -132,7 +132,7 @@ saveGachaButton.addEventListener("click", async () => {
     const canvas = await html2canvas(gachaImageContent, {
       backgroundColor: "#FAF8F6",
       scale: 2,
-      width: 1000,
+      width: 1200,
       windowWidth: 1400,
       useCORS: true,
       allowTaint: false,
@@ -143,7 +143,7 @@ saveGachaButton.addEventListener("click", async () => {
         clonedContent.style.position = "absolute";
         clonedContent.style.left = "0";
         clonedContent.style.top = "0";
-        clonedContent.style.width = "1000px";
+        clonedContent.style.width = "1200px";
       }
     });
 
