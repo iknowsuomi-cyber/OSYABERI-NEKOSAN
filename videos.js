@@ -23,7 +23,7 @@ const videos = [
     pair: "PAIR 01",
     date: "2024/03/23",
     youtubeId: "n3KPFNPmx2Y",
-    description: ""
+    description: "KP：柊 居鶴（じゅる） / PL：逢坂 西成（のどぬき）"
   }
 
     ,
@@ -36,7 +36,7 @@ const videos = [
     pair: "PAIR 01",
     date: "2024/03/30",
     youtubeId: "jkhg3WolvjQ",
-    description: ""
+    description: "KP：柊 居鶴（じゅる） / PL：逢坂 西成（のどぬき）"
   }
 
     ,
@@ -493,7 +493,7 @@ const videos = [
     youtubeId: "jAuTIooKdlE",
     description: "ペア名：君がゴミならわたしが拾う / KP：清生 愛純（じゅる） / PL：愛酔 藤麻（のどぬき）"
   }
-  
+
     ,
   {
     id: "movie039",
@@ -505,6 +505,45 @@ const videos = [
     date: "2026/12/05",
     youtubeId: "aD8OigN3s2I",
     description: "ペア名：そうめる / KP：乙樹 愛籠（じゅる） / PL：白賀井 創明（のどぬき）"
+  }
+
+     ,
+  {
+    id: "movie0040",
+    title: "祝祭に喧噪",
+    type: "session",
+    scenario: "祝祭に喧噪",
+    characters: ["21", "22"],
+    pair: "PAIR 11",
+    date: "2026/08/04",
+    youtubeId: "ehrj5efhorg",
+    description: "ペア名：うらひよ / PLAYER：陽巡 君匡（じゅる）・大浦 獅子（のどぬき）"
+  }
+
+    ,
+  {
+    id: "movie0041",
+    title: "ちみこいいのちとKPC",
+    type: "session",
+    scenario: "ちみこいいのちとKPC",
+    characters: ["01", "02"],
+    pair: "PAIR 01",
+    date: "2024/04/15",
+    youtubeId: "J3sPqNkmvdo",
+    description: "KP：柊 居鶴（じゅる） / PL：逢坂 西成（のどぬき）"
+  }
+
+    ,
+  {
+    id: "movie0042",
+    title: "100万回目のハッピーバースデー",
+    type: "session",
+    scenario: "100万回目のハッピーバースデー",
+    characters: ["01", "02"],
+    pair: "PAIR 01",
+    date: "2024/04/16",
+    youtubeId: "l2mofalFWxQ",
+    description: "KP：柊 居鶴（じゅる） / PL：逢坂 西成（のどぬき）"
   }
 
 ];
