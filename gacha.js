@@ -139,10 +139,16 @@ await Promise.all(
   onclone: (clonedDocument) => {
     const clonedResult = clonedDocument.getElementById("gacha-result");
 
+    clonedResult.querySelectorAll("*").forEach(element => {
+      element.style.animation = "none";
+      element.style.transition = "none";
+      element.style.transform = "none";
+      element.style.opacity = "1";
+      element.style.visibility = "visible";
+    });
+
     clonedResult.querySelectorAll("img").forEach(img => {
       img.style.display = "block";
-      img.style.visibility = "visible";
-      img.style.opacity = "1";
     });
   }
 });
