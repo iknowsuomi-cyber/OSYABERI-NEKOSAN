@@ -130,14 +130,22 @@ await Promise.all(
 );
 
     // HTMLを画像に変換
-    const canvas = await html2canvas(
-  gachaResult,
-  {
-    backgroundColor: "#FAF8F6",
-    scale: 2,
-    useCORS: true
+    const canvas = await html2canvas(gachaResult, {
+  backgroundColor: "#FAF8F6",
+  scale: 2,
+  useCORS: true,
+  allowTaint: false,
+  logging: true,
+  onclone: (clonedDocument) => {
+    const clonedResult = clonedDocument.getElementById("gacha-result");
+
+    clonedResult.querySelectorAll("img").forEach(img => {
+      img.style.display = "block";
+      img.style.visibility = "visible";
+      img.style.opacity = "1";
+    });
   }
-);
+});
 
     // PNGデータを作成
     const blob = await new Promise(resolve => {
