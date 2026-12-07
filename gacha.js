@@ -130,14 +130,25 @@ await Promise.all(
 );
 
     // HTMLを画像に変換
-    const canvas = await html2canvas(gachaResult, {
+   const canvas = await html2canvas(gachaResult, {
   backgroundColor: "#FAF8F6",
   scale: 2,
   useCORS: true,
   allowTaint: false,
   logging: true,
+  windowWidth: 1200,
   onclone: (clonedDocument) => {
     const clonedResult = clonedDocument.getElementById("gacha-result");
+
+    clonedResult.style.width = "900px";
+    clonedResult.style.maxWidth = "900px";
+    clonedResult.style.margin = "40px auto 0";
+
+    const grid = clonedResult.querySelector(".gacha-grid");
+
+    grid.style.display = "grid";
+    grid.style.gridTemplateColumns = "repeat(5, 1fr)";
+    grid.style.gap = "20px";
 
     clonedResult.querySelectorAll("*").forEach(element => {
       element.style.animation = "none";
@@ -146,21 +157,6 @@ await Promise.all(
       element.style.opacity = "1";
       element.style.visibility = "visible";
     });
-
-    clonedResult.querySelectorAll(".gacha-card").forEach(card => {
-  card.style.display = "flex";
-  card.style.flexDirection = "column";
-  card.style.alignItems = "center";
-  card.style.textAlign = "center";
-});
-
-clonedResult.querySelectorAll(".gacha-card img").forEach(img => {
-  img.style.display = "block";
-  img.style.width = "110px";
-  img.style.height = "110px";
-  img.style.objectFit = "contain";
-  img.style.margin = "0 auto";
-});
   }
 });
 
