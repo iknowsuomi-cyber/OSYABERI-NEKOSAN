@@ -112,7 +112,16 @@ saveGachaButton.addEventListener("click", async () => {
 
   try {
     const images = gachaImageContent.querySelectorAll("img");
-
+console.log(
+  "保存画像のサイズ:",
+  Array.from(images).map(img => ({
+    name: img.alt,
+    naturalWidth: img.naturalWidth,
+    naturalHeight: img.naturalHeight,
+    displayWidth: img.getBoundingClientRect().width,
+    displayHeight: img.getBoundingClientRect().height
+  }))
+);
     await Promise.all(
       Array.from(images).map(async (img) => {
         if (img.complete && img.naturalWidth > 0) {
