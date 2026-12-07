@@ -111,7 +111,7 @@ saveGachaButton.addEventListener("click", async () => {
 
   try {
     // 保存用画像内のキャラクター画像を読み込む
-    const images = gachaImageContent.querySelectorAll("img");
+    const images = gachaResult.querySelectorAll("img");
 
     await Promise.all(
       Array.from(images).map(img => {
@@ -128,13 +128,13 @@ saveGachaButton.addEventListener("click", async () => {
 
     // HTMLを画像に変換
     const canvas = await html2canvas(
-      gachaImageContent.querySelector(".gacha-image-sheet"),
-      {
-        backgroundColor: "#FAF8F6",
-        scale: 2,
-        useCORS: true
-      }
-    );
+  gachaResult,
+  {
+    backgroundColor: "#FAF8F6",
+    scale: 2,
+    useCORS: true
+  }
+);
 
     // PNGデータを作成
     const blob = await new Promise(resolve => {
