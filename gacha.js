@@ -136,24 +136,9 @@ await Promise.all(
   useCORS: true,
   allowTaint: false,
   logging: true,
-  windowWidth: 1200,
   onclone: (clonedDocument) => {
     const clonedResult = clonedDocument.getElementById("gacha-result");
 
-    clonedResult.style.width = "900px";
-    clonedResult.style.maxWidth = "900px";
-    clonedResult.style.margin = "40px auto 0";
-
-    const grid = clonedResult.querySelector(".gacha-grid");
-
-    grid.style.display = "grid";
-    grid.style.gridTemplateColumns = "repeat(5, 1fr)";
-    grid.style.gap = "20px";
-    clonedResult.querySelectorAll(".gacha-card img").forEach(img => {
-  img.style.width = "110px";
-  img.style.height = "95px";
-  img.style.objectFit = "contain";
-});
 
     clonedResult.querySelectorAll("*").forEach(element => {
       element.style.animation = "none";
