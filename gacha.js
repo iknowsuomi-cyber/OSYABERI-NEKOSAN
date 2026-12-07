@@ -147,9 +147,20 @@ await Promise.all(
       element.style.visibility = "visible";
     });
 
-    clonedResult.querySelectorAll("img").forEach(img => {
-      img.style.display = "block";
-    });
+    clonedResult.querySelectorAll(".gacha-card").forEach(card => {
+  card.style.display = "flex";
+  card.style.flexDirection = "column";
+  card.style.alignItems = "center";
+  card.style.textAlign = "center";
+});
+
+clonedResult.querySelectorAll(".gacha-card img").forEach(img => {
+  img.style.display = "block";
+  img.style.width = "110px";
+  img.style.height = "110px";
+  img.style.objectFit = "contain";
+  img.style.margin = "0 auto";
+});
   }
 });
 
