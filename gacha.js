@@ -105,52 +105,48 @@ gachaButton.addEventListener("click", () => {
 });
 
 // ガチャ結果を画像として保存
+
 saveGachaButton.addEventListener("click", async () => {
   saveGachaButton.disabled = true;
   saveGachaButton.textContent = "画像を作成しています...";
 
   try {
-    // 保存用画像内のキャラクター画像を読み込む
-    const images = gachaResult.querySelectorAll("img");
+    const images = gachaImageContent.querySelectorAll("img");
 
-// すべてのキャラクター画像の読み込みとデコードを待つ
-await Promise.all(
-  Array.from(images).map(async img => {
-    if (!img.complete) {
-      await new Promise(resolve => {
-        img.onload = resolve;
-        img.onerror = resolve;
-      });
-    }
+    await Promise.all(
+      Array.from(images).map(async (img) => {
+        if (img.complete && img.naturalWidth > 0) {
+          if (img.decode) {
+            await img.decode().catch(() => {});
+          }
+          return;
+        }
 
-    if (img.naturalWidth > 0 && img.decode) {
-      await img.decode();
-    }
-  })
-);
+        await new Promise(resolve => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+      })
+    );
 
-    // HTMLを画像に変換
-   const canvas = await html2canvas(gachaResult, {
-  backgroundColor: "#FAF8F6",
-  scale: 2,
-  useCORS: true,
-  allowTaint: false,
-  logging: true,
-  onclone: (clonedDocument) => {
-    const clonedResult = clonedDocument.getElementById("gacha-result");
+    const canvas = await html2canvas(gachaImageContent, {
+      backgroundColor: "#FAF8F6",
+      scale: 2,
+      width: 1200,
+      windowWidth: 1400,
+      useCORS: true,
+      allowTaint: false,
+      onclone: (clonedDocument) => {
+        const clonedContent =
+          clonedDocument.getElementById("gacha-image-content");
 
-
-    clonedResult.querySelectorAll("*").forEach(element => {
-      element.style.animation = "none";
-      element.style.transition = "none";
-      element.style.transform = "none";
-      element.style.opacity = "1";
-      element.style.visibility = "visible";
+        clonedContent.style.position = "absolute";
+        clonedContent.style.left = "0";
+        clonedContent.style.top = "0";
+        clonedContent.style.width = "1200px";
+      }
     });
-  }
-});
 
-    // PNGデータを作成
     const blob = await new Promise(resolve => {
       canvas.toBlob(resolve, "image/png");
     });
@@ -165,8 +161,9 @@ await Promise.all(
       { type: "image/png" }
     );
 
-    // スマホでは共有メニューから保存
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(
+      navigator.userAgent
+    );
 
     if (
       isMobile &&
@@ -178,7 +175,6 @@ await Promise.all(
         title: "おしゃねこ ガチャ結果"
       });
     } else {
-      // PCでは直接ダウンロード
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
 
@@ -186,7 +182,7 @@ await Promise.all(
       link.download = "oshaneko-gacha-result.png";
       link.click();
 
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
   } catch (error) {
@@ -198,3 +194,4 @@ await Promise.all(
     saveGachaButton.textContent = "結果を画像で保存";
   }
 });
+
