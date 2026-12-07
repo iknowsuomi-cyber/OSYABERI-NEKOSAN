@@ -4205,7 +4205,7 @@ footer {
 .gacha-image-card img {
   display: block;
   width: 100%;
-  height: 180px;
+  height: 125px;
   object-fit: contain;
 }
 
